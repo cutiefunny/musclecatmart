@@ -1,8 +1,8 @@
 // 머슬캣마트 허브사이트 데이터
 // 매장 정보 출처: Google 지도 / 네이버 지도 등록 정보, 인스타그램 @musclecat_mart 프로필
-// 최종 확인일: 2026-12-15. 평점·리뷰 수는 바뀔 수 있으므로 주기적으로 갱신할 것.
+// Review totals can change; refresh Naver counts and review highlights periodically.
 
-// TODO: 실제 배포 도메인으로 교체 (canonical, OG, JSON-LD @id에 사용됨)
+// 운영 도메인 변경 시 이 주소 하나만 수정하면 메타데이터와 사이트맵이 함께 갱신됩니다.
 export const SITE_URL = 'https://cutiefunny.github.io/musclecatmart';
 
 export const site = {
@@ -36,13 +36,14 @@ export const stores = [
 			addressRegion: '서울특별시',
 			addressCountry: 'KR'
 		},
+		// Building-level geocoding reference: OpenStreetMap (ODbL), address search.
+		coordinates: { latitude: 37.5486613, longitude: 126.921938 },
 		area: '상수동 · 상수역 인근',
 		// 네이버 지도 안심번호. Google 지도에는 010 번호가 등록돼 있어 통일이 필요함
 		telephone: '010-8315-1379',
 		hours: '24시간 영업 · 연중무휴 (무인매장)',
 		hoursNote: '사장은 주로 평일 저녁과 주말에 매장에 있습니다.',
 		priceRange: '₩',
-		rating: { value: 4.5, count: 4, source: 'Google', checkedAt: '2026-12-15' },
 		naverReviews: { total: 198, visitor: 68, blog: 130 },
 		reviewKeywords: ['특색 있는 제품이 많아요', '상품이 다양해요', '예쁜 소품이 많아요', '품질이 좋아요', '가성비가 좋아요'],
 		products: ['오버핏 티셔츠', '크롭 티셔츠', '키링', '봉제인형 키링', '에코백', '파우치', '컵받침', '엽서', '스티커', '뱃지', '스마트폰 케이스'],
@@ -69,12 +70,13 @@ export const stores = [
 			addressRegion: '서울특별시',
 			addressCountry: 'KR'
 		},
+		// Building-level geocoding reference: OpenStreetMap (ODbL), address search.
+		coordinates: { latitude: 37.54853, longitude: 126.9201251 },
 		area: '서교동 · 홍대–상수 어울마당로',
 		telephone: '010-8315-1379',
 		hours: '24시간 영업 · 연중무휴 (무인매장)',
 		hoursNote: '무인매장이며, 사장이 수시로 매장을 방문합니다.',
 		priceRange: '₩',
-		rating: { value: 5.0, count: 8, source: 'Google', checkedAt: '2026-12-15' },
 		naverReviews: { total: 5, visitor: 0, blog: 5 },
 		reviewKeywords: ['고양이 밴드 컨셉', '음악인들의 굿즈샵', '재밌는 소품샵', '착한 가격', '귀여운 키링·굿즈'],
 		products: ['기타 피크', '피크꽂이 키링', '키링', '봉제인형 키링', '티셔츠', '에코백', '파우치', '엽서', '스티커', '컵받침'],
@@ -115,12 +117,11 @@ export const faqs = [
 			'네, 네이버 스마트스토어(smartstore.naver.com/musclecat)에서 온라인으로 구매할 수 있습니다. 신상품과 매장 소식은 인스타그램 @musclecat_mart에서 확인할 수 있습니다.'
 	},
 	{
-		question: '방문자 평가는 어떤가요?',
+		question: '방문자들은 어떤 점을 좋아하나요?',
 		answer:
-			'2026년 12월 15일 기준 Google 지도 평점은 근육고양이잡화점 4.5점(리뷰 4개), 근육고양이롹앤롤 5.0점(리뷰 8개, 전부 5점)입니다. 네이버 지도에서는 근육고양이잡화점에 방문자 리뷰 68개와 블로그 리뷰 130개가 있으며, “특색 있는 제품이 많아요”, “상품이 다양해요”, “가성비가 좋아요” 같은 평가가 많습니다.'
+			'네이버 지도 리뷰에서 근육고양이잡화점은 특색 있는 제품과 다양한 상품, 좋은 가성비가 자주 언급됩니다(방문자 리뷰 68개, 블로그 리뷰 130개). 근육고양이롹앤롤은 고양이 밴드 콘셉트와 음악 굿즈가 특징이며 네이버 블로그 리뷰가 등록되어 있습니다.'
 	}
 ];
-
 // 기존 한국어 페이지에서도 매장 정보와 FAQ를 그대로 사용할 수 있도록 공유한다.
 export const locales = {
 	ko: {
@@ -144,8 +145,7 @@ export const locales = {
 			storesTitle: '우리의 매장을 소개해요',
 			storesIntro: '홍대·상수에 있는 두 매장 모두 24시간 연중무휴 무인으로 운영돼요.',
 			faqTitle: '자주 묻는 질문',
-			address: '주소', hours: '영업시간', phone: '전화', rating: '평가',
-			ratingText: (store) => `Google 지도 ★ ${store.rating.value.toFixed(1)} (리뷰 ${store.rating.count}개, ${store.rating.checkedAt} 기준)`,
+			address: '주소', hours: '영업시간', phone: '전화', rating: '네이버 리뷰',
 			naverText: (store) => `네이버 지도 리뷰 ${store.naverReviews.total}개` + (store.naverReviews.visitor ? ` (방문자 ${store.naverReviews.visitor} · 블로그 ${store.naverReviews.blog})` : ''),
 			reviewKeywordsLabel: '방문자 리뷰 키워드', products: '판매 상품',
 			links: { googleMaps: 'Google 지도에서 보기 ↗', naverMap: '네이버 지도에서 보기 ↗', onlineStore: '온라인 스토어 ↗', instagram: '인스타그램 @musclecat_mart ↗' },
@@ -170,8 +170,7 @@ export const locales = {
 			heroDescription: 'MuscleCatMart runs two 24-hour unmanned souvenir shops in Hongdae and Sangsu, Seoul — Muscle Cat General Store and Muscle Cat Rock and Roll. Discover strong yet cute original goods themed around cats, fitness and music, any time of day or night.',
 			heroButton: 'Explore our stores', ticker: ['OPEN 24 HOURS', 'HONGDAE · SANGSU · SEOUL', 'MUSCLECAT MART'],
 			storesTitle: 'Meet our stores', storesIntro: 'Both Hongdae–Sangsu stores are unmanned and open 24 hours, every day of the year.',
-			faqTitle: 'Frequently asked questions', address: 'Address', hours: 'Hours', phone: 'Phone', rating: 'Rating',
-			ratingText: (store) => `Google Maps ★ ${store.rating.value.toFixed(1)} (${store.rating.count} reviews, as of ${store.rating.checkedAt})`,
+			faqTitle: 'Frequently asked questions', address: 'Address', hours: 'Hours', phone: 'Phone', rating: 'Naver reviews',
 			naverText: (store) => `${store.naverReviews.total} reviews on Naver Map` + (store.naverReviews.visitor ? ` (${store.naverReviews.visitor} visitor · ${store.naverReviews.blog} blog)` : ''),
 			reviewKeywordsLabel: 'Visitor review keywords', products: 'What we sell',
 			links: { googleMaps: 'View on Google Maps ↗', naverMap: 'View on Naver Map ↗', onlineStore: 'Online store ↗', instagram: 'Instagram @musclecat_mart ↗' },
@@ -201,7 +200,7 @@ export const locales = {
 			{ question: 'What do the stores sell?', answer: 'They are souvenir shops selling original goods themed around cats, fitness and music: oversized and crop T-shirts, keyrings, plush keyrings, eco bags, pouches, coasters, postcards, stickers, guitar picks and pick holders.' },
 			{ question: 'What is the difference between the two stores?', answer: 'Muscle Cat General Store focuses on cat-and-gym themed goods, while Muscle Cat Rock and Roll is built around a cat band and rock music, with guitar picks, pick holders and other music goods. Both are unmanned and open 24 hours.' },
 			{ question: 'Can I buy online?', answer: 'Yes, through the Naver Smart Store (smartstore.naver.com/musclecat). New arrivals and store news are posted on Instagram @musclecat_mart.' },
-			{ question: 'How do visitors rate the stores?', answer: 'As of December 15, 2026, Google Maps ratings are 4.5 stars (4 reviews) for Muscle Cat General Store and 5.0 stars (8 reviews, all five stars) for Muscle Cat Rock and Roll. On Naver Map, Muscle Cat General Store has 68 visitor reviews and 130 blog reviews, frequently praising its unique products, variety and value for money.' }
+			{ question: 'What do visitors like about the stores?', answer: 'Naver Map reviews of Muscle Cat General Store often mention its distinctive products, variety and value for money (68 visitor reviews and 130 blog reviews). Muscle Cat Rock and Roll stands out for its cat-band concept and music goods, with Naver blog reviews available.' }
 		]
 	},
 	ja: {
@@ -215,8 +214,7 @@ export const locales = {
 			heroDescription: 'マッスルキャットマートはソウル・麻浦区の弘大と上水で、24時間無人雑貨店「筋肉猫雑貨店」と「筋肉猫ロックンロール」の2店舗を運営しています。猫と筋トレ、音楽をテーマにした、強くて可愛いオリジナルグッズに出会えます。',
 			heroButton: '店舗を見る', ticker: ['24時間無人雑貨店', '弘大 · 上水 · ソウル', 'MUSCLECAT MART'],
 			storesTitle: '店舗のご紹介', storesIntro: '弘大・上水の2店舗とも、年中無休24時間の無人店舗です。',
-			faqTitle: 'よくある質問', address: '住所', hours: '営業時間', phone: '電話', rating: '評価',
-			ratingText: (store) => `Googleマップ ★ ${store.rating.value.toFixed(1)}（レビュー${store.rating.count}件、${store.rating.checkedAt}時点）`,
+			faqTitle: 'よくある質問', address: '住所', hours: '営業時間', phone: '電話', rating: 'NAVERマップのレビュー',
 			naverText: (store) => `NAVERマップ レビュー${store.naverReviews.total}件` + (store.naverReviews.visitor ? `（訪問者${store.naverReviews.visitor}・ブログ${store.naverReviews.blog}）` : ''),
 			reviewKeywordsLabel: '訪問者レビューのキーワード', products: '販売商品',
 			links: { googleMaps: 'Googleマップで見る ↗', naverMap: 'NAVERマップで見る ↗', onlineStore: 'オンラインストア ↗', instagram: 'Instagram @musclecat_mart ↗' },
@@ -246,10 +244,12 @@ export const locales = {
 			{ question: '何を売っているお店ですか？', answer: '猫と筋トレ、音楽をテーマに自社制作したグッズを販売する雑貨店です。オーバーサイズ・クロップTシャツ、キーリング、ぬいぐるみキーリング、エコバッグ、ポーチ、コースター、ポストカード、ステッカー、ギターピックとピックホルダーなどを取り扱っています。' },
 			{ question: '2店舗の違いは何ですか？', answer: '筋肉猫雑貨店は猫と筋トレテーマのグッズが中心で、筋肉猫ロックンロールは猫バンドとロック音楽がテーマで、ギターピックやピックホルダーなど音楽関連グッズが強みです。2店舗とも24時間無人で運営されています。' },
 			{ question: 'オンラインでも購入できますか？', answer: 'はい、NAVERスマートストア（smartstore.naver.com/musclecat）でオンライン購入できます。新商品や店舗のお知らせはInstagram @musclecat_martで確認できます。' },
-			{ question: '訪問者の評価はどうですか？', answer: '2026年12月15日時点で、Googleマップの評価は筋肉猫雑貨店が4.5点（レビュー4件）、筋肉猫ロックンロールが5.0点（レビュー8件、すべて5点）です。NAVERマップでは筋肉猫雑貨店に訪問者レビュー68件とブログレビュー130件があり、「個性的な商品が多い」「品揃えが豊富」「コスパが良い」といった評価が多く見られます。' }
+			{ question: '訪問者はどんな点を気に入っていますか？', answer: 'NAVERマップのレビューでは、筋肉猫雑貨店は個性的な商品、品揃えの豊富さ、コストパフォーマンスがよく話題になります（訪問者レビュー68件、ブログレビュー130件）。筋肉猫ロックンロールは猫バンドのコンセプトと音楽グッズが特徴で、NAVERブログレビューも掲載されています。' }
 		]
 	}
-};
+	};
+
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 export const localeList = Object.values(locales);
 
@@ -257,10 +257,7 @@ export function localeUrl(locale) {
 	return `${SITE_URL}${locale.path === '/' ? '/' : locale.path}`;
 }
 
-const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-
 export function createStoreJsonLd(store, locale = locales.ko) {
-	// Array.map(createStoreJsonLd)는 두 번째 인자로 인덱스를 전달한다.
 	if (typeof locale === 'number') locale = locales.ko;
 	const text = locale.stores[store.id];
 	return {
@@ -275,21 +272,19 @@ export function createStoreJsonLd(store, locale = locales.ko) {
 		telephone: `+82-${store.telephone.replace(/^0/, '')}`,
 		priceRange: store.priceRange,
 		currenciesAccepted: 'KRW',
-		paymentAccepted: 'Credit Card',
+		paymentAccepted: 'Credit Card, Kiosk',
 		address: { '@type': 'PostalAddress', ...store.addressParts },
-		// TODO: Google 비즈니스 프로필에서 확인한 위도·경도를 넣으면 geo를 추가할 것
+		geo: {
+			'@type': 'GeoCoordinates',
+			latitude: store.coordinates.latitude,
+			longitude: store.coordinates.longitude
+		},
 		hasMap: store.links.googleMaps,
 		openingHoursSpecification: {
 			'@type': 'OpeningHoursSpecification',
 			dayOfWeek: DAYS,
 			opens: '00:00',
 			closes: '23:59'
-		},
-		aggregateRating: {
-			'@type': 'AggregateRating',
-			ratingValue: store.rating.value,
-			reviewCount: store.rating.count,
-			bestRating: 5
 		},
 		hasOfferCatalog: {
 			'@type': 'OfferCatalog',
@@ -300,7 +295,7 @@ export function createStoreJsonLd(store, locale = locales.ko) {
 			}))
 		},
 		parentOrganization: { '@id': `${SITE_URL}/#organization` },
-		sameAs: [store.links.googleMaps, store.links.naverMap, store.links.instagram, store.links.onlineStore]
+		sameAs: [store.links.googleMaps, store.links.naverMap, store.links.onlineStore, store.links.instagram]
 	};
 }
 
@@ -350,6 +345,21 @@ export function createFaqJsonLd(locale = locales.ko) {
 			name: faq.question,
 			acceptedAnswer: { '@type': 'Answer', text: faq.answer }
 		}))
+	};
+}
+
+export function createPageJsonLd(locale = locales.ko) {
+	const graph = [
+		...createSiteJsonLd(locale),
+		...stores.map((store) => createStoreJsonLd(store, locale)),
+		createFaqJsonLd(locale)
+	];
+
+	return {
+		'@context': 'https://schema.org',
+		'@graph': graph.map((node) =>
+			Object.fromEntries(Object.entries(node).filter(([key]) => key !== '@context'))
+		)
 	};
 }
 

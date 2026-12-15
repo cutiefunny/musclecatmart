@@ -24,15 +24,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Configure GitHub Pages paths
-        shell: bash
-        run: |
-          owner="${GITHUB_REPOSITORY_OWNER,,}"
-          repo="${GITHUB_REPOSITORY#*/}"
-          base="/$repo"
-          if [[ "${repo,,}" == "$owner.github.io" ]]; then base=""; fi
-          echo "BASE_PATH=$base" >> "$GITHUB_ENV"
-          echo "SITE_URL=https://$owner.github.io" >> "$GITHUB_ENV"
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,12 +1,10 @@
-import { resolve } from '$app/paths';
 import { SITE_URL, locales, localeList } from '#lib/data/stores.js';
 
 export const prerender = true;
 
-export function GET({ url }) {
-	const base = new URL(resolve('/'), url).pathname.replace(/\/$/, '');
+export function GET() {
 	const escape = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-	const pageUrl = (locale) => escape(`${SITE_URL}${base}${locale.path}`);
+	const pageUrl = (locale) => escape(`${SITE_URL}${locale.path}`);
 	const alternates = [
 		...localeList.map((locale) => `    <xhtml:link rel="alternate" hreflang="${locale.hreflang}" href="${pageUrl(locale)}"/>`),
 		`    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(locales.ko)}"/>`

@@ -1,41 +1,16 @@
 <script>
 	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
 	import {
-		site, stores, locales, localeList, localeUrl,
-		createStoreJsonLd, createSiteJsonLd, createFaqJsonLd, serializeJsonLd
+		SITE_URL, site, stores, locales, localeList, createPageJsonLd, serializeJsonLd
 	} from '#lib/data/stores.js';
 
 	let { locale = locales.ko } = $props();
 	const ui = $derived(locale.ui);
-	const canonical = $derived(pageUrl(locale));
-	const jsonLd = $derived([
-		...createSiteJsonLd(locale),
-		...stores.map((store) => createStoreJsonLd(store, locale)),
-		createFaqJsonLd(locale)
-	].map(withBaseUrls));
+	const canonical = $derived(`${SITE_URL}${locale.path}`);
+	const jsonLd = $derived(createPageJsonLd(locale));
 
 	function pageUrl(target) {
-		return new URL(`${basePath()}${target.path}`, localeUrl(target)).href;
-	}
-
-	function basePath() {
-		return new URL(resolve('/'), page.url).pathname.replace(/\/$/, '');
-	}
-
-	// Adjust only local JSON-LD identifiers and URLs, not external links.
-	function withBaseUrls(value) {
-		if (Array.isArray(value)) return value.map(withBaseUrls);
-		if (!value || typeof value !== 'object') return value;
-		return Object.fromEntries(Object.entries(value).map(([key, item]) => {
-			if ((key === 'url' || key === '@id') && typeof item === 'string' &&
-				(item === site.url || item.startsWith(`${site.url}/`))) {
-				const target = localeList.find((entry) => item === localeUrl(entry) || item.startsWith(`${localeUrl(entry)}#`));
-				if (target) return [key, pageUrl(target) + item.slice(localeUrl(target).length)];
-				return [key, `${site.url}${basePath()}${item.slice(site.url.length) || '/'}`];
-			}
-			return [key, withBaseUrls(item)];
-		}));
+		return `${SITE_URL}${target.path}`;
 	}
 
 	$effect(() => {
@@ -46,7 +21,7 @@
 <svelte:head>
 	<title>{locale.title}</title>
 	<meta name="description" content={locale.description} />
-	<meta name="robots" content="index, follow, max-image-preview:large" />
+	<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 	<link rel="canonical" href={canonical} />
 	{#each localeList as alternate}
 		<link rel="alternate" hreflang={alternate.hreflang} href={pageUrl(alternate)} />
@@ -62,9 +37,7 @@
 		<meta property="og:locale:alternate" content={alternate.ogLocale} />
 	{/each}
 	<meta name="twitter:card" content="summary" />
-	{#each jsonLd as data}
-		{@html `<script type="application/ld+json">${serializeJsonLd(data)}<\/script>`}
-	{/each}
+	{@html `<script type="application/ld+json">${serializeJsonLd(jsonLd)}<\/script>`}
 </svelte:head>
 
 <div class="site-shell" lang={locale.lang}>
@@ -127,7 +100,7 @@
 							<div><dt>{ui.address}</dt><dd><address lang="ko">{store.address}</address></dd></div>
 							<div><dt>{ui.hours}</dt><dd>{text.hours}<br /><small>{text.hoursNote}</small></dd></div>
 							<div><dt>{ui.phone}</dt><dd><a href={`tel:${store.telephone}`}>{store.telephone}</a></dd></div>
-							<div><dt>{ui.rating}</dt><dd>{ui.ratingText(store)}<br />{ui.naverText(store)}</dd></div>
+							<div><dt>{ui.rating}</dt><dd>{ui.naverText(store)}</dd></div>
 						</dl>
 						<ul class="chips" aria-label={ui.reviewKeywordsLabel}>
 							{#each text.reviewKeywords as keyword}<li>{keyword}</li>{/each}

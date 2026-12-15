@@ -3,7 +3,7 @@
 // 최종 확인일: 2026-12-15. 평점·리뷰 수는 바뀔 수 있으므로 주기적으로 갱신할 것.
 
 // TODO: 실제 배포 도메인으로 교체 (canonical, OG, JSON-LD @id에 사용됨)
-export const SITE_URL = 'https://musclecat.work';
+export const SITE_URL = 'https://cutiefunny.github.io/musclecatmart';
 
 export const site = {
 	name: '머슬캣마트',

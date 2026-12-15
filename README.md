@@ -8,13 +8,15 @@ Node.js 24와 npm을 사용합니다. `npm install`로 의존성을 설치한 �
 
 ## 매장 정보
 
-`src/lib/data/stores.js`의 `stores` 배열에 매장을 추가합니다. 각 항목에는 `name`, `description`, 절대 URL인 `url`을 입력하고, 필요한 경우 `address`를 추가합니다. 매장 카드와 Store JSON-LD가 함께 생성됩니다. 실제 매장 정보를 입력하기 전에는 준비 중인 화면이 표시됩니다.
+`src/lib/data/stores.js`에서 공통 매장 정보와 `locales`의 한국어·영어·일본어 문구 및 FAQ를 관리합니다. 매장이나 평점이 바뀌면 각 언어의 문구와 함께 갱신하세요.
+
+한국어는 `/`, 영어는 `/en/`, 일본어는 `/ja/`에서 볼 수 있으며, 언어 전환 메뉴와 다국어 사이트맵이 제공됩니다.
 
 ## 배포 및 사이트맵
 
-빌드 환경 변수 `SITE_URL`을 실제 사이트의 **오리진**으로 설정하세요 (예: `https://example.com`, 경로 제외). 설정하지 않으면 사이트맵은 로컬 미리보기용 `http://localhost:4173`을 사용합니다. 하위 경로에 배포할 경우 `BASE_PATH`에도 `/저장소명`처럼 앞에 슬래시가 있고 끝에 슬래시가 없는 경로를 설정하세요. 사이트맵에 이 경로가 자동으로 추가됩니다.
+`src/lib/data/stores.js`의 `SITE_URL`을 실제 사이트의 **오리진**으로 설정하세요 (경로 제외). 현재 값은 첨부 데이터의 `https://musclecat.work`입니다. `vite.config.js`는 프로덕션 빌드 시 `/musclecatmart` 기본 경로를 사용하므로, 루트 도메인 등 다른 경로에 배포한다면 실제 배포 경로에 맞게 수정해야 합니다. 메타데이터와 사이트맵에 기본 경로가 추가됩니다.
 
-GitHub Pages는 저장소 설정의 **Pages → Build and deployment → Source**를 **GitHub Actions**로 설정하면 `main` 브랜치에 푸시할 때 자동 배포됩니다. 워크플로는 기본 GitHub Pages 주소와 저장소 경로를 자동으로 설정합니다. 커스텀 도메인을 사용하는 경우 워크플로의 `SITE_URL`을 실제 오리진으로 변경하세요. Vercel 등 루트 경로 배포에서는 `BASE_PATH`를 비워 두세요.
+GitHub Pages는 저장소 설정의 **Pages → Build and deployment → Source**를 **GitHub Actions**로 설정하면 `main` 브랜치에 푸시할 때 자동 배포됩니다. 실제 배포 주소가 다르면 빌드 전에 위 오리진과 기본 경로를 맞추세요.
 
 `static/robots.txt`는 모든 크롤러의 접근을 허용합니다. 운영 도메인이 정해지면 해당 파일에 `Sitemap: https://실제도메인/경로/sitemap.xml`을 추가하거나 검색 엔진에 사이트맵을 제출하세요.
 

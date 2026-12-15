@@ -38,11 +38,11 @@ export const stores = [
 		},
 		area: '상수동 · 상수역 인근',
 		// 네이버 지도 안심번호. Google 지도에는 010 번호가 등록돼 있어 통일이 필요함
-		telephone: '0507-1497-1379',
+		telephone: '010-8315-1379',
 		hours: '24시간 영업 · 연중무휴 (무인매장)',
 		hoursNote: '사장은 주로 평일 저녁과 주말에 매장에 있습니다.',
 		priceRange: '₩',
-		rating: { value: 4.5, count: 4, source: 'Google 지도', checkedAt: '2026-12-15' },
+		rating: { value: 4.5, count: 4, source: 'Google', checkedAt: '2026-12-15' },
 		naverReviews: { total: 198, visitor: 68, blog: 130 },
 		reviewKeywords: ['특색 있는 제품이 많아요', '상품이 다양해요', '예쁜 소품이 많아요', '품질이 좋아요', '가성비가 좋아요'],
 		products: ['오버핏 티셔츠', '크롭 티셔츠', '키링', '봉제인형 키링', '에코백', '파우치', '컵받침', '엽서', '스티커', '뱃지', '스마트폰 케이스'],
@@ -70,11 +70,11 @@ export const stores = [
 			addressCountry: 'KR'
 		},
 		area: '서교동 · 홍대–상수 어울마당로',
-		telephone: '0507-1497-1379',
+		telephone: '010-8315-1379',
 		hours: '24시간 영업 · 연중무휴 (무인매장)',
 		hoursNote: '무인매장이며, 사장이 수시로 매장을 방문합니다.',
 		priceRange: '₩',
-		rating: { value: 5.0, count: 8, source: 'Google 지도', checkedAt: '2026-12-15' },
+		rating: { value: 5.0, count: 8, source: 'Google', checkedAt: '2026-12-15' },
 		naverReviews: { total: 5, visitor: 0, blog: 5 },
 		reviewKeywords: ['고양이 밴드 컨셉', '음악인들의 굿즈샵', '재밌는 소품샵', '착한 가격', '귀여운 키링·굿즈'],
 		products: ['기타 피크', '피크꽂이 키링', '키링', '봉제인형 키링', '티셔츠', '에코백', '파우치', '엽서', '스티커', '컵받침'],
@@ -121,21 +121,161 @@ export const faqs = [
 	}
 ];
 
+// 기존 한국어 페이지에서도 매장 정보와 FAQ를 그대로 사용할 수 있도록 공유한다.
+export const locales = {
+	ko: {
+		lang: 'ko',
+		hreflang: 'ko',
+		ogLocale: 'ko_KR',
+		path: '/',
+		label: '한국어',
+		title: '머슬캣마트 | 홍대·상수 24시간 무인 소품샵 근육고양이잡화점·근육고양이롹앤롤',
+		description: '머슬캣마트는 서울 홍대·상수에서 24시간 무인 소품샵 근육고양이잡화점(독막로15길 19)과 근육고양이롹앤롤(어울마당로 35)을 운영합니다. 고양이·운동·음악 테마 자체 제작 굿즈, 티셔츠, 키링, 기타 피크를 판매합니다.',
+		siteDescription: site.description,
+		ui: {
+			home: '머슬캣마트 홈',
+			navStores: '매장 둘러보기',
+			navFaq: '자주 묻는 질문',
+			heroEyebrow: 'HONGDAE · SANGSU · OPEN 24 HOURS',
+			heroTitle: ['홍대·상수, 고양이와 운동과', '락앤롤이 있는 소품샵.'],
+			heroDescription: '머슬캣마트는 서울 마포구 홍대·상수에서 24시간 무인 소품샵 두 곳, 근육고양이잡화점과 근육고양이롹앤롤을 운영합니다. 고양이와 운동, 음악을 주제로 자체 제작한 강력하고 귀여운 굿즈를 만나보세요.',
+			heroButton: '매장 둘러보기',
+			ticker: ['24시간 무인 소품샵', '홍대 · 상수', 'MUSCLECAT MART'],
+			storesTitle: '우리의 매장을 소개해요',
+			storesIntro: '홍대·상수에 있는 두 매장 모두 24시간 연중무휴 무인으로 운영돼요.',
+			faqTitle: '자주 묻는 질문',
+			address: '주소', hours: '영업시간', phone: '전화', rating: '평가',
+			ratingText: (store) => `Google 지도 ★ ${store.rating.value.toFixed(1)} (리뷰 ${store.rating.count}개, ${store.rating.checkedAt} 기준)`,
+			naverText: (store) => `네이버 지도 리뷰 ${store.naverReviews.total}개` + (store.naverReviews.visitor ? ` (방문자 ${store.naverReviews.visitor} · 블로그 ${store.naverReviews.blog})` : ''),
+			reviewKeywordsLabel: '방문자 리뷰 키워드', products: '판매 상품',
+			links: { googleMaps: 'Google 지도에서 보기 ↗', naverMap: '네이버 지도에서 보기 ↗', onlineStore: '온라인 스토어 ↗', instagram: '인스타그램 @musclecat_mart ↗' },
+			footerNote: '24시간 연중무휴 무인매장'
+		},
+		stores: Object.fromEntries(stores.map((store) => [store.id, {
+			displayName: store.name, alternateName: store.alternateName, area: store.area,
+			tagline: store.tagline, description: store.description, hours: store.hours,
+			hoursNote: store.hoursNote, reviewKeywords: store.reviewKeywords, products: store.products
+		}])),
+		faqs
+	},
+	en: {
+		lang: 'en', hreflang: 'en', ogLocale: 'en_US', path: '/en/', label: 'English',
+		title: 'MuscleCatMart | 24-Hour Cat Gift Shops in Hongdae & Sangsu, Seoul',
+		description: 'MuscleCatMart runs two 24-hour unmanned souvenir shops in Hongdae and Sangsu, Seoul: Muscle Cat General Store (19, Dongmak-ro 15-gil) and Muscle Cat Rock and Roll (35, Eoulmadang-ro). Original cat, gym and music-themed goods, T-shirts, keyrings and guitar picks.',
+		siteDescription: 'MuscleCatMart is a Seoul brand running two 24-hour unmanned gift shops in Hongdae and Sangsu: Muscle Cat General Store and Muscle Cat Rock and Roll. It sells original goods themed around cats, fitness and music.',
+		ui: {
+			home: 'MuscleCatMart home', navStores: 'Our stores', navFaq: 'FAQ',
+			heroEyebrow: 'HONGDAE · SANGSU · OPEN 24 HOURS',
+			heroTitle: ['Cat, gym and rock & roll', 'gift shops in Hongdae, Seoul.'],
+			heroDescription: 'MuscleCatMart runs two 24-hour unmanned souvenir shops in Hongdae and Sangsu, Seoul — Muscle Cat General Store and Muscle Cat Rock and Roll. Discover strong yet cute original goods themed around cats, fitness and music, any time of day or night.',
+			heroButton: 'Explore our stores', ticker: ['OPEN 24 HOURS', 'HONGDAE · SANGSU · SEOUL', 'MUSCLECAT MART'],
+			storesTitle: 'Meet our stores', storesIntro: 'Both Hongdae–Sangsu stores are unmanned and open 24 hours, every day of the year.',
+			faqTitle: 'Frequently asked questions', address: 'Address', hours: 'Hours', phone: 'Phone', rating: 'Rating',
+			ratingText: (store) => `Google Maps ★ ${store.rating.value.toFixed(1)} (${store.rating.count} reviews, as of ${store.rating.checkedAt})`,
+			naverText: (store) => `${store.naverReviews.total} reviews on Naver Map` + (store.naverReviews.visitor ? ` (${store.naverReviews.visitor} visitor · ${store.naverReviews.blog} blog)` : ''),
+			reviewKeywordsLabel: 'Visitor review keywords', products: 'What we sell',
+			links: { googleMaps: 'View on Google Maps ↗', naverMap: 'View on Naver Map ↗', onlineStore: 'Online store ↗', instagram: 'Instagram @musclecat_mart ↗' },
+			footerNote: 'Unmanned stores, open 24 hours every day'
+		},
+		stores: {
+			'musclecat-japhwajeom': {
+				displayName: 'Muscle Cat General Store (근육고양이잡화점)', alternateName: '근육고양이잡화점',
+				area: 'Sangsu-dong · near Sangsu Station', tagline: 'A 24-hour unmanned gift shop full of cats and gym humor',
+				description: 'Muscle Cat General Store is a 24-hour unmanned souvenir shop in Sangsu-dong, Mapo-gu, Seoul, near Sangsu Station (Line 6). It sells original T-shirts, keyrings, eco bags, pouches, coasters, postcards and stickers themed around cats and fitness. The owner has “disappeared”, so you can browse slowly without any pressure. Address in Korean for maps and taxis: 서울특별시 마포구 독막로15길 19 1층.',
+				hours: 'Open 24 hours, every day (unmanned store)', hoursNote: 'The owner is usually around on weekday evenings and weekends.',
+				reviewKeywords: ['Unique products', 'Wide variety', 'Cute goods', 'Good quality', 'Great value'],
+				products: ['Oversized T-shirts', 'Crop T-shirts', 'Keyrings', 'Plush keyrings', 'Eco bags', 'Pouches', 'Coasters', 'Postcards', 'Stickers', 'Badges', 'Phone cases']
+			},
+			'musclecat-rocknroll': {
+				displayName: 'Muscle Cat Rock and Roll (근육고양이롹앤롤)', alternateName: '근육고양이롹앤롤',
+				area: 'Seogyo-dong · Eoulmadang-ro, between Hongdae and Sangsu', tagline: 'Where cats meet rock music: a music goods shop',
+				description: 'Muscle Cat Rock and Roll is a 24-hour unmanned souvenir shop on Eoulmadang-ro in Seogyo-dong, Mapo-gu, Seoul, between Hongdae and Sangsu. Built around a cat-band concept, it sells handmade music-and-cat goods such as guitar picks, pick-holder keyrings, keyrings, postcards and stickers, with an in-store playlist to browse to. Address in Korean for maps and taxis: 서울특별시 마포구 어울마당로 35 1층.',
+				hours: 'Open 24 hours, every day (unmanned store)', hoursNote: 'Unmanned store; the owner drops by from time to time.',
+				reviewKeywords: ['Cat band concept', 'Goods shop for musicians', 'Fun souvenir shop', 'Friendly prices', 'Cute keyrings & goods'],
+				products: ['Guitar picks', 'Pick-holder keyrings', 'Keyrings', 'Plush keyrings', 'T-shirts', 'Eco bags', 'Pouches', 'Postcards', 'Stickers', 'Coasters']
+			}
+		},
+		faqs: [
+			{ question: 'Where are Muscle Cat General Store and Muscle Cat Rock and Roll?', answer: 'Both stores are in the Hongdae–Sangsu area of Mapo-gu, Seoul. Muscle Cat General Store is at 19, Dongmak-ro 15-gil, 1F, Sangsu-dong (near Sangsu Station), and Muscle Cat Rock and Roll is at 35, Eoulmadang-ro, 1F, Seogyo-dong.' },
+			{ question: 'What are the opening hours?', answer: 'Both stores are unmanned and open 24 hours a day, every day of the year. You can visit late at night or early in the morning, and pay by card at the in-store kiosk.' },
+			{ question: 'What do the stores sell?', answer: 'They are souvenir shops selling original goods themed around cats, fitness and music: oversized and crop T-shirts, keyrings, plush keyrings, eco bags, pouches, coasters, postcards, stickers, guitar picks and pick holders.' },
+			{ question: 'What is the difference between the two stores?', answer: 'Muscle Cat General Store focuses on cat-and-gym themed goods, while Muscle Cat Rock and Roll is built around a cat band and rock music, with guitar picks, pick holders and other music goods. Both are unmanned and open 24 hours.' },
+			{ question: 'Can I buy online?', answer: 'Yes, through the Naver Smart Store (smartstore.naver.com/musclecat). New arrivals and store news are posted on Instagram @musclecat_mart.' },
+			{ question: 'How do visitors rate the stores?', answer: 'As of December 15, 2026, Google Maps ratings are 4.5 stars (4 reviews) for Muscle Cat General Store and 5.0 stars (8 reviews, all five stars) for Muscle Cat Rock and Roll. On Naver Map, Muscle Cat General Store has 68 visitor reviews and 130 blog reviews, frequently praising its unique products, variety and value for money.' }
+		]
+	},
+	ja: {
+		lang: 'ja', hreflang: 'ja', ogLocale: 'ja_JP', path: '/ja/', label: '日本語',
+		title: 'マッスルキャットマート | 弘大・上水の24時間無人雑貨店 ソウル',
+		description: 'マッスルキャットマートはソウル・弘大と上水で24時間無人雑貨店「筋肉猫雑貨店（독막로15길 19）」と「筋肉猫ロックンロール（어울마당로 35）」を運営しています。猫・筋トレ・音楽テーマのオリジナルグッズ、Tシャツ、キーリング、ギターピックを販売。',
+		siteDescription: 'マッスルキャットマートは、ソウル・弘大と上水で24時間無人雑貨店「筋肉猫雑貨店」と「筋肉猫ロックンロール」を運営するブランドです。猫と筋トレ、音楽をテーマにしたオリジナルグッズを販売しています。',
+		ui: {
+			home: 'マッスルキャットマート ホーム', navStores: '店舗を見る', navFaq: 'よくある質問',
+			heroEyebrow: 'HONGDAE · SANGSU · OPEN 24 HOURS', heroTitle: ['弘大・上水、猫と筋トレと', 'ロックンロールの雑貨店。'],
+			heroDescription: 'マッスルキャットマートはソウル・麻浦区の弘大と上水で、24時間無人雑貨店「筋肉猫雑貨店」と「筋肉猫ロックンロール」の2店舗を運営しています。猫と筋トレ、音楽をテーマにした、強くて可愛いオリジナルグッズに出会えます。',
+			heroButton: '店舗を見る', ticker: ['24時間無人雑貨店', '弘大 · 上水 · ソウル', 'MUSCLECAT MART'],
+			storesTitle: '店舗のご紹介', storesIntro: '弘大・上水の2店舗とも、年中無休24時間の無人店舗です。',
+			faqTitle: 'よくある質問', address: '住所', hours: '営業時間', phone: '電話', rating: '評価',
+			ratingText: (store) => `Googleマップ ★ ${store.rating.value.toFixed(1)}（レビュー${store.rating.count}件、${store.rating.checkedAt}時点）`,
+			naverText: (store) => `NAVERマップ レビュー${store.naverReviews.total}件` + (store.naverReviews.visitor ? `（訪問者${store.naverReviews.visitor}・ブログ${store.naverReviews.blog}）` : ''),
+			reviewKeywordsLabel: '訪問者レビューのキーワード', products: '販売商品',
+			links: { googleMaps: 'Googleマップで見る ↗', naverMap: 'NAVERマップで見る ↗', onlineStore: 'オンラインストア ↗', instagram: 'Instagram @musclecat_mart ↗' },
+			footerNote: '年中無休24時間の無人店舗'
+		},
+		stores: {
+			'musclecat-japhwajeom': {
+				displayName: '筋肉猫雑貨店（근육고양이잡화점）', alternateName: '근육고양이잡화점',
+				area: '上水洞 · 上水駅近く', tagline: '筋トレと猫がいっぱいの24時間無人雑貨店',
+				description: '筋肉猫雑貨店は、ソウル・麻浦区上水洞、上水駅（6号線）近くにある24時間無人雑貨店です。猫と筋トレをテーマに自社制作したTシャツ、キーリング、エコバッグ、ポーチ、コースター、ポストカード、ステッカーなど、強くて可愛いグッズを販売しています。店主が「消えた」無人店舗なので、気兼ねなくゆっくり見て回れます。地図・タクシー用の韓国語住所：서울특별시 마포구 독막로15길 19 1층。',
+				hours: '24時間営業 · 年中無休（無人店舗）', hoursNote: '店主は主に平日の夜と週末に店舗にいます。',
+				reviewKeywords: ['個性的な商品が多い', '品揃えが豊富', '可愛い雑貨が多い', '品質が良い', 'コスパが良い'],
+				products: ['オーバーサイズTシャツ', 'クロップTシャツ', 'キーリング', 'ぬいぐるみキーリング', 'エコバッグ', 'ポーチ', 'コースター', 'ポストカード', 'ステッカー', 'バッジ', 'スマホケース']
+			},
+			'musclecat-rocknroll': {
+				displayName: '筋肉猫ロックンロール（근육고양이롹앤롤）', alternateName: '근육고양이롹앤롤',
+				area: '西橋洞 · 弘大–上水 オウルマダン路', tagline: '猫とロックが出会う音楽グッズ店',
+				description: '筋肉猫ロックンロールは、ソウル・麻浦区西橋洞のオウルマダン路、弘大と上水の間にある24時間無人雑貨店です。猫バンドをコンセプトに、ギターピック、ピックホルダーキーリング、キーリング、ポストカード、ステッカーなど、音楽と猫をテーマにしたハンドメイドグッズを販売しています。店内プレイリストを聴きながら見て回れる、コンセプトのしっかりした無人店です。地図・タクシー用の韓国語住所：서울특별시 마포구 어울마당로 35 1층。',
+				hours: '24時間営業 · 年中無休（無人店舗）', hoursNote: '無人店舗で、店主が随時店舗を訪れます。',
+				reviewKeywords: ['猫バンドのコンセプト', '音楽人のためのグッズ店', '楽しい雑貨店', 'お手頃価格', '可愛いキーリング・グッズ'],
+				products: ['ギターピック', 'ピックホルダーキーリング', 'キーリング', 'ぬいぐるみキーリング', 'Tシャツ', 'エコバッグ', 'ポーチ', 'ポストカード', 'ステッカー', 'コースター']
+			}
+		},
+		faqs: [
+			{ question: '筋肉猫雑貨店と筋肉猫ロックンロールはどこにありますか？', answer: '2店舗ともソウル・麻浦区の弘大・上水エリアにあります。筋肉猫雑貨店はソウル特別市麻浦区独幕路15ギル19 1階（上水洞、上水駅近く）、筋肉猫ロックンロールはソウル特別市麻浦区オウルマダン路35 1階（西橋洞）にあります。' },
+			{ question: '営業時間はどうなっていますか？', answer: '2店舗とも年中無休24時間営業の無人店舗です。深夜や早朝でも訪問でき、支払いは店内キオスクでカード決済ができます。' },
+			{ question: '何を売っているお店ですか？', answer: '猫と筋トレ、音楽をテーマに自社制作したグッズを販売する雑貨店です。オーバーサイズ・クロップTシャツ、キーリング、ぬいぐるみキーリング、エコバッグ、ポーチ、コースター、ポストカード、ステッカー、ギターピックとピックホルダーなどを取り扱っています。' },
+			{ question: '2店舗の違いは何ですか？', answer: '筋肉猫雑貨店は猫と筋トレテーマのグッズが中心で、筋肉猫ロックンロールは猫バンドとロック音楽がテーマで、ギターピックやピックホルダーなど音楽関連グッズが強みです。2店舗とも24時間無人で運営されています。' },
+			{ question: 'オンラインでも購入できますか？', answer: 'はい、NAVERスマートストア（smartstore.naver.com/musclecat）でオンライン購入できます。新商品や店舗のお知らせはInstagram @musclecat_martで確認できます。' },
+			{ question: '訪問者の評価はどうですか？', answer: '2026年12月15日時点で、Googleマップの評価は筋肉猫雑貨店が4.5点（レビュー4件）、筋肉猫ロックンロールが5.0点（レビュー8件、すべて5点）です。NAVERマップでは筋肉猫雑貨店に訪問者レビュー68件とブログレビュー130件があり、「個性的な商品が多い」「品揃えが豊富」「コスパが良い」といった評価が多く見られます。' }
+		]
+	}
+};
+
+export const localeList = Object.values(locales);
+
+export function localeUrl(locale) {
+	return `${SITE_URL}${locale.path === '/' ? '/' : locale.path}`;
+}
+
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
-export function createStoreJsonLd(store) {
+export function createStoreJsonLd(store, locale = locales.ko) {
+	// Array.map(createStoreJsonLd)는 두 번째 인자로 인덱스를 전달한다.
+	if (typeof locale === 'number') locale = locales.ko;
+	const text = locale.stores[store.id];
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'Store',
 		'@id': `${SITE_URL}/#${store.id}`,
-		name: store.name,
-		alternateName: store.alternateName,
-		description: store.description,
-		url: `${SITE_URL}/#${store.id}`,
+		name: text.displayName,
+		alternateName: text.alternateName,
+		description: text.description,
+		url: `${localeUrl(locale)}#${store.id}`,
+		inLanguage: locale.lang,
 		telephone: `+82-${store.telephone.replace(/^0/, '')}`,
 		priceRange: store.priceRange,
 		currenciesAccepted: 'KRW',
-		paymentAccepted: '신용카드',
+		paymentAccepted: 'Credit Card',
 		address: { '@type': 'PostalAddress', ...store.addressParts },
 		// TODO: Google 비즈니스 프로필에서 확인한 위도·경도를 넣으면 geo를 추가할 것
 		hasMap: store.links.googleMaps,
@@ -153,8 +293,8 @@ export function createStoreJsonLd(store) {
 		},
 		hasOfferCatalog: {
 			'@type': 'OfferCatalog',
-			name: `${store.name} 판매 상품`,
-			itemListElement: store.products.map((name) => ({
+			name: text.products.join(', '),
+			itemListElement: text.products.map((name) => ({
 				'@type': 'Offer',
 				itemOffered: { '@type': 'Product', name }
 			}))
@@ -164,7 +304,7 @@ export function createStoreJsonLd(store) {
 	};
 }
 
-export function createSiteJsonLd() {
+export function createSiteJsonLd(locale = locales.ko) {
 	return [
 		{
 			'@context': 'https://schema.org',
@@ -173,7 +313,7 @@ export function createSiteJsonLd() {
 			name: site.name,
 			alternateName: site.alternateName,
 			url: SITE_URL,
-			description: site.description,
+			description: locale.siteDescription,
 			email: site.email,
 			sameAs: site.sameAs,
 			department: stores.map((store) => ({ '@id': `${SITE_URL}/#${store.id}` }))
@@ -183,28 +323,29 @@ export function createSiteJsonLd() {
 			'@type': 'WebSite',
 			'@id': `${SITE_URL}/#website`,
 			name: site.name,
-			url: SITE_URL,
-			inLanguage: 'ko-KR',
+			url: localeUrl(locale),
+			inLanguage: locale.lang,
 			publisher: { '@id': `${SITE_URL}/#organization` }
 		},
 		{
 			'@context': 'https://schema.org',
 			'@type': 'ItemList',
-			name: '머슬캣마트 매장 목록',
+			name: locale.ui.storesTitle,
 			itemListElement: stores.map((store, index) => ({
 				'@type': 'ListItem',
 				position: index + 1,
-				item: { '@id': `${SITE_URL}/#${store.id}`, name: store.name }
+				item: { '@id': `${SITE_URL}/#${store.id}`, name: locale.stores[store.id].displayName }
 			}))
 		}
 	];
 }
 
-export function createFaqJsonLd() {
+export function createFaqJsonLd(locale = locales.ko) {
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'FAQPage',
-		mainEntity: faqs.map((faq) => ({
+		inLanguage: locale.lang,
+		mainEntity: locale.faqs.map((faq) => ({
 			'@type': 'Question',
 			name: faq.question,
 			acceptedAnswer: { '@type': 'Answer', text: faq.answer }

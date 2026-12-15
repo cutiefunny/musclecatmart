@@ -43,4 +43,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://cutiefunny.github.io/musclecatmart/sitemap.xml
+Sitemap: https://musclecatmart.comsitemap.xml

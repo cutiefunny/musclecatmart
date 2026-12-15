@@ -3,7 +3,7 @@
 // Review totals can change; refresh Naver counts and review highlights periodically.
 
 // 운영 도메인 변경 시 이 주소 하나만 수정하면 메타데이터와 사이트맵이 함께 갱신됩니다.
-export const SITE_URL = 'https://cutiefunny.github.io/musclecatmart';
+export const SITE_URL = 'https://www.musclecatmart.com';
 // Add static/og-image.png, then enable OG_IMAGE_ENABLED to publish image metadata.
 export const OG_IMAGE_PATH = '/og-image.png';
 export const OG_IMAGE_URL = `${SITE_URL}${OG_IMAGE_PATH}`;

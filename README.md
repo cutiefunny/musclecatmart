@@ -20,4 +20,6 @@ GitHub Pages는 저장소 설정의 **Pages → Build and deployment → Source*
 
 `static/robots.txt`에서 주요 검색·AI 크롤러 접근을 허용하고 사이트맵을 안내합니다. `static/llms.txt`는 브랜드, 매장 및 언어별 페이지를 요약합니다.
 
+`static/og-image.png`를 1200×630 이미지로 추가한 뒤 `src/lib/data/stores.js`의 `OG_IMAGE_ENABLED`를 `true`로 바꾸면 Organization/Store 이미지와 Open Graph/Twitter 이미지가 함께 활성화됩니다. 이 파일은 현재 준비되어 있지 않아 이미지 메타데이터는 빌드 출력에서 생략됩니다.
+
 SvelteKit 3에서는 `svelte.config.js`를 지원하지 않으므로 정적 어댑터 등 설정을 `vite.config.js`의 SvelteKit 플러그인에 전달합니다.

@@ -4,6 +4,15 @@
 
 // 운영 도메인 변경 시 이 주소 하나만 수정하면 메타데이터와 사이트맵이 함께 갱신됩니다.
 export const SITE_URL = 'https://cutiefunny.github.io/musclecatmart';
+// Add static/og-image.png, then enable OG_IMAGE_ENABLED to publish image metadata.
+export const OG_IMAGE_PATH = '/og-image.png';
+export const OG_IMAGE_URL = `${SITE_URL}${OG_IMAGE_PATH}`;
+export const OG_IMAGE_ENABLED = false;
+
+export const NAVER_PLACE_URLS = Object.freeze({
+	'musclecat-japhwajeom': 'https://map.naver.com/p/entry/place/1425025879',
+	'musclecat-rocknroll': 'https://map.naver.com/p/entry/place/2010829704'
+});
 
 export const site = {
 	name: '머슬캣마트',
@@ -32,6 +41,7 @@ export const stores = [
 		address: '서울특별시 마포구 독막로15길 19 1층',
 		addressParts: {
 			streetAddress: '독막로15길 19 1층',
+			postalCode: '04049',
 			addressLocality: '마포구',
 			addressRegion: '서울특별시',
 			addressCountry: 'KR'
@@ -50,7 +60,7 @@ export const stores = [
 		links: {
 			googleMaps:
 				'https://www.google.com/maps/place/%EA%B7%BC%EC%9C%A1%EA%B3%A0%EC%96%91%EC%9D%B4%EC%9E%A1%ED%99%94%EC%A0%90/data=!3m1!4b1!4m4!3m3!1s0x357c98ce4874f78b:0x478d0322b540d842!16s%2Fg%2F11k3n7v1j0',
-			naverMap: 'https://map.naver.com/p/search/%EA%B7%BC%EC%9C%A1%EA%B3%A0%EC%96%91%EC%9D%B4%EC%9E%A1%ED%99%94%EC%A0%90',
+			naverMap: NAVER_PLACE_URLS['musclecat-japhwajeom'],
 			onlineStore: 'https://smartstore.naver.com/musclecat',
 			instagram: 'https://www.instagram.com/musclecat_mart'
 		}
@@ -66,6 +76,7 @@ export const stores = [
 		address: '서울특별시 마포구 어울마당로 35 1층',
 		addressParts: {
 			streetAddress: '어울마당로 35 1층',
+			postalCode: '04048',
 			addressLocality: '마포구',
 			addressRegion: '서울특별시',
 			addressCountry: 'KR'
@@ -83,7 +94,7 @@ export const stores = [
 		links: {
 			googleMaps:
 				'https://www.google.com/maps/place/%EA%B7%BC%EC%9C%A1%EA%B3%A0%EC%96%91%EC%9D%B4%EB%A1%B9%EC%95%A4%EB%A1%A4/data=!3m1!4b1!4m4!3m3!1s0x357c99be421c18f3:0x7e3e3ba558708bf9!16s%2Fg%2F11z_63gq_p',
-			naverMap: 'https://map.naver.com/p/search/%EA%B7%BC%EC%9C%A1%EA%B3%A0%EC%96%91%EC%9D%B4%EB%A1%B9%EC%95%A4%EB%A1%A4',
+			naverMap: NAVER_PLACE_URLS['musclecat-rocknroll'],
 			onlineStore: 'https://smartstore.naver.com/musclecat',
 			instagram: 'https://www.instagram.com/musclecat_mart'
 		}
@@ -268,7 +279,6 @@ export function createStoreJsonLd(store, locale = locales.ko) {
 		alternateName: text.alternateName,
 		description: text.description,
 		url: `${localeUrl(locale)}#${store.id}`,
-		inLanguage: locale.lang,
 		telephone: `+82-${store.telephone.replace(/^0/, '')}`,
 		priceRange: store.priceRange,
 		currenciesAccepted: 'KRW',
@@ -295,6 +305,7 @@ export function createStoreJsonLd(store, locale = locales.ko) {
 			}))
 		},
 		parentOrganization: { '@id': `${SITE_URL}/#organization` },
+		...(OG_IMAGE_ENABLED ? { image: OG_IMAGE_URL } : {}),
 		sameAs: [store.links.googleMaps, store.links.naverMap, store.links.onlineStore, store.links.instagram]
 	};
 }
@@ -307,9 +318,10 @@ export function createSiteJsonLd(locale = locales.ko) {
 			'@id': `${SITE_URL}/#organization`,
 			name: site.name,
 			alternateName: site.alternateName,
-			url: SITE_URL,
+			url: `${SITE_URL}/`,
 			description: locale.siteDescription,
 			email: site.email,
+			...(OG_IMAGE_ENABLED ? { logo: OG_IMAGE_URL } : {}),
 			sameAs: site.sameAs,
 			department: stores.map((store) => ({ '@id': `${SITE_URL}/#${store.id}` }))
 		},

@@ -1,7 +1,7 @@
 <script>
 	import { resolve } from '$app/paths';
 	import {
-		SITE_URL, site, stores, locales, localeList, createPageJsonLd, serializeJsonLd
+		SITE_URL, OG_IMAGE_ENABLED, OG_IMAGE_URL, site, stores, locales, localeList, createPageJsonLd, serializeJsonLd
 	} from '#lib/data/stores.js';
 
 	let { locale = locales.ko } = $props();
@@ -33,10 +33,14 @@
 	<meta property="og:description" content={locale.description} />
 	<meta property="og:url" content={canonical} />
 	<meta property="og:locale" content={locale.ogLocale} />
+	{#if OG_IMAGE_ENABLED}
+		<meta property="og:image" content={OG_IMAGE_URL} />
+		<meta name="twitter:image" content={OG_IMAGE_URL} />
+	{/if}
 	{#each localeList.filter((item) => item.lang !== locale.lang) as alternate}
 		<meta property="og:locale:alternate" content={alternate.ogLocale} />
 	{/each}
-	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:card" content={OG_IMAGE_ENABLED ? 'summary_large_image' : 'summary'} />
 	{@html `<script type="application/ld+json">${serializeJsonLd(jsonLd)}<\/script>`}
 </svelte:head>
 

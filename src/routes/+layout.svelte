@@ -1,5 +1,5 @@
 <script>
-	import favicon from '#lib/assets/favicon.svg';
+	import favicon from "#lib/assets/nya.png";
 
 	let { children } = $props();
 </script>

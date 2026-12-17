@@ -112,9 +112,16 @@
 					</em>
 				</h1>
 				<p class="hero-description">{ui.heroDescription}</p>
-				<a class="button" href="#stores">
-					{ui.heroButton} <span aria-hidden="true">↗</span>
-				</a>
+				<div class="hero-actions">
+					<a class="button" href="#stores">
+						{ui.heroButton} <span aria-hidden="true">↗</span>
+					</a>
+					{#if locale.lang === "ko"}
+						<a class="custom-link" href={resolve("/custom/")}>
+							홍대 굿즈 주문제작 — 1장부터 100장까지 <span aria-hidden="true">↗</span>
+						</a>
+					{/if}
+				</div>
 			</div>
 			<div class="hero-art" aria-hidden="true">
 				<img src={martImage} alt="" />

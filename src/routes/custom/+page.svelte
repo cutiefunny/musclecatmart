@@ -101,7 +101,12 @@
 						>
 							{customHero.ctaLabel} (준비 중)
 						</span>
-						<p class="pending-note">{customHero.ctaPendingNote}</p>
+						<p class="pending-note">
+							주문 앱 준비 중 · 전화
+							<a href="tel:010-8315-1379">010-8315-1379</a> · 이메일
+							<a href={`mailto:${site.email}`}>{site.email}</a>로
+							먼저 문의해 주세요.
+						</p>
 					{/if}
 				</div>
 			</div>

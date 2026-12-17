@@ -13,7 +13,8 @@ export const customHero = {
 	description:
 		'근육고양이잡화점은 자체 디자인 티셔츠를 직접 프린팅해 홍대·상수 두 매장에서 판매하는 디자인 제조업 브랜드입니다. 자체 굿즈를 제작해 온 디자인 역량과 제작 장비로 홍대·상수·합정 인근 카페, 소품샵, 밴드·공연장의 소량 맞춤 굿즈를 제작합니다. 완성품은 택배비 없이 빠르면 당일에 사장이 직배송합니다.',
 	ctaLabel: '주문 앱에서 견적·주문하기',
-	ctaPendingNote: '주문 앱 준비 중 · 매장 전화/이메일로 먼저 문의해 주세요.'
+	ctaPendingNote:
+		'주문 앱 준비 중 · 전화 010-8315-1379 · 이메일 cutiefunny@naver.com으로 먼저 문의해 주세요.'
 };
 
 export const customFeatures = [

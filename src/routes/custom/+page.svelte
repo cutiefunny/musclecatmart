@@ -31,6 +31,12 @@
 	];
 	let activeSlide = $state(0);
 
+	function formatPartnerPrice(priceText) {
+		const numeric = Number(String(priceText).replace(/[^0-9]/g, ""));
+		if (!numeric) return "";
+		return `${Math.round(numeric * 0.9).toLocaleString("ko-KR")}원`;
+	}
+
 	$effect(() => {
 		const timer = setInterval(() => {
 			activeSlide = (activeSlide + 1) % heroSlides.length;
@@ -94,6 +100,7 @@
 							{customHero.ctaLabel}
 							<span aria-hidden="true">↗</span>
 						</a>
+						<p class="pending-note">{customHero.ctaDiscountNote}</p>
 					{:else}
 						<span
 							class="button button-disabled"
@@ -103,7 +110,8 @@
 						</span>
 						<p class="pending-note">
 							주문 앱 준비 중 · 전화
-							<a href="tel:010-8315-1379">010-8315-1379</a> · 이메일
+							<a href="tel:010-8315-1379">010-8315-1379</a> ·
+							이메일
 							<a href={`mailto:${site.email}`}>{site.email}</a>로
 							먼저 문의해 주세요.
 						</p>
@@ -208,15 +216,22 @@
 								<td><strong>{item.name}</strong></td>
 								<td class="muted">{item.note}</td>
 								{#each customPriceTiers as tier}
+									{@const discounted = formatPartnerPrice(
+										item.priceFormatted[tier],
+									)}
 									<td class="price">
 										{item.priceFormatted[tier]}
+										{#if discounted}
+											<span class="partner-price">
+												거래처 {discounted}
+											</span>
+										{/if}
 									</td>
 								{/each}
 							</tr>
 						{/each}
 					</tbody>
 				</table>
-				<p class="pricing-footnote">※ {customPrintOptionNote}</p>
 			</div>
 		</section>
 
@@ -619,6 +634,13 @@
 		font-weight: 800;
 		color: #a86434;
 		white-space: nowrap;
+	}
+	.pricing-table .partner-price {
+		display: block;
+		margin-top: 2px;
+		font-size: 12px;
+		font-weight: 600;
+		color: #6e4e37;
 	}
 
 	.pricing-footnote {

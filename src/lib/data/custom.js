@@ -4,7 +4,7 @@ export const CUSTOM_PATH = '/custom/';
 export const CUSTOM_URL = `${SITE_URL}${CUSTOM_PATH}`;
 
 // 주문 앱 배포 후 실제 URL로 교체하세요.
-export const CUSTOM_ORDER_APP_URL = '';
+export const CUSTOM_ORDER_APP_URL = 'https://musclecatti.vercel.app/';
 
 export const customHero = {
 	eyebrow: 'CUSTOM GOODS · HONGDAE',
@@ -13,6 +13,7 @@ export const customHero = {
 	description:
 		'근육고양이잡화점은 자체 디자인 티셔츠를 직접 프린팅해 홍대·상수 두 매장에서 판매하는 디자인 제조업 브랜드입니다. 자체 굿즈를 제작해 온 디자인 역량과 제작 장비로 홍대·상수·합정 인근 카페, 소품샵, 밴드·공연장의 소량 맞춤 굿즈를 제작합니다. 완성품은 택배비 없이 빠르면 당일에 사장이 직배송합니다.',
 	ctaLabel: '주문 앱에서 견적·주문하기',
+	ctaDiscountNote: '거래처 사장님으로 등록되면 10% 할인이 적용됩니다.',
 	ctaPendingNote:
 		'주문 앱 준비 중 · 전화 010-8315-1379 · 이메일 cutiefunny@naver.com으로 먼저 문의해 주세요.'
 };
@@ -50,7 +51,7 @@ export const customPricing = [
 	},
 	{
 		name: '특양면 오버핏 티셔츠',
-		price: 13000,
+		price: 14000,
 		priceFormatted: {
 			'1~10장': '18,000원',
 			'11~50장': '16,000원',
@@ -70,7 +71,7 @@ export const customPricing = [
 	},
 	{
 		name: '특양면 맨투맨 티셔츠',
-		price: 16000,
+		price: 17000,
 		priceFormatted: {
 			'1~10장': '21,000원',
 			'11~50장': '19,000원',
@@ -80,7 +81,7 @@ export const customPricing = [
 	},
 	{
 		name: '특양면 후드티셔츠',
-		price: 18000,
+		price: 19000,
 		priceFormatted: {
 			'1~10장': '23,000원',
 			'11~50장': '21,000원',

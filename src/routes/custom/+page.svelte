@@ -232,6 +232,37 @@
 						{/each}
 					</tbody>
 				</table>
+
+				<div class="pricing-mobile-list">
+					{#each customPricing as item}
+						<article class="pricing-mobile-item">
+							<div class="pricing-mobile-head">
+								<strong>{item.name}</strong>
+								<p>{item.note}</p>
+							</div>
+							<dl class="pricing-mobile-tiers">
+								{#each customPriceTiers as tier}
+									{@const discounted = formatPartnerPrice(
+										item.priceFormatted[tier],
+									)}
+									<div class="pricing-mobile-tier">
+										<dt>{tier}</dt>
+										<dd>
+											<span class="tier-price">
+												{item.priceFormatted[tier]}
+											</span>
+											{#if discounted}
+												<span class="partner-price">
+													거래처 {discounted}
+												</span>
+											{/if}
+										</dd>
+									</div>
+								{/each}
+							</dl>
+						</article>
+					{/each}
+				</div>
 			</div>
 		</section>
 
@@ -643,6 +674,10 @@
 		color: #6e4e37;
 	}
 
+	.pricing-mobile-list {
+		display: none;
+	}
+
 	.pricing-footnote {
 		margin: 14px 0 0;
 		font-size: 13px;
@@ -702,10 +737,192 @@
 	}
 
 	@media (max-width: 780px) {
-		.hero,
+		.site-shell {
+			word-break: keep-all;
+		}
+
+		.wrap {
+			width: calc(100% - 32px);
+		}
+
+		.header {
+			flex-direction: column;
+			align-items: flex-start;
+			padding: 16px 0;
+			gap: 12px;
+		}
+
+		nav {
+			width: 100%;
+			gap: 10px 16px;
+			padding-top: 8px;
+			border-top: 1px solid #e8dfd4;
+		}
+
+		.nav-link {
+			font-size: 13px;
+		}
+
+		.hero {
+			grid-template-columns: 1fr;
+			gap: 24px;
+			padding: 20px 0 40px;
+		}
+
+		.hero h1 {
+			font-size: 28px;
+			margin: 14px 0 12px;
+		}
+
+		.hero h1 em {
+			font-size: 19px;
+			margin-top: 6px;
+		}
+
+		.hero-description {
+			font-size: 14px;
+			line-height: 1.75;
+			margin-bottom: 20px;
+		}
+
+		.button {
+			width: 100%;
+			justify-content: center;
+			box-sizing: border-box;
+			padding: 14px 18px;
+		}
+
+		.pending-note {
+			font-size: 12px;
+			line-height: 1.5;
+		}
+
+		.ticker {
+			padding: 12px 0;
+			font-size: 11px;
+		}
+
+		.ticker .wrap {
+			justify-content: center;
+			text-align: center;
+			gap: 6px 10px;
+		}
+
+		.section {
+			padding: 48px 0 0;
+		}
+
+		.section-heading {
+			margin-bottom: 20px;
+			gap: 8px;
+		}
+
+		.section-heading h2 {
+			font-size: 24px;
+		}
+
 		.feature-grid,
 		.showcase-grid {
 			grid-template-columns: 1fr;
+			gap: 14px;
+		}
+
+		.card {
+			padding: 20px;
+		}
+
+		.pricing-card {
+			padding: 16px;
+			overflow-x: visible;
+		}
+
+		.pricing-table {
+			display: none;
+		}
+
+		.pricing-mobile-list {
+			display: grid;
+			gap: 14px;
+		}
+
+		.pricing-mobile-item {
+			background: #fcfaf6;
+			border: 1px solid #e8dfd4;
+			border-radius: 10px;
+			padding: 16px;
+		}
+
+		.pricing-mobile-head strong {
+			display: block;
+			font-size: 16px;
+			color: #362419;
+		}
+
+		.pricing-mobile-head p {
+			margin: 4px 0 12px;
+			font-size: 13px;
+			line-height: 1.5;
+			color: #6b5e55;
+		}
+
+		.pricing-mobile-tiers {
+			margin: 0;
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 8px;
+			padding-top: 12px;
+			border-top: 1px solid #e8dfd4;
+		}
+
+		.pricing-mobile-tier {
+			background: #ffffff;
+			border: 1px solid #e8dfd4;
+			border-radius: 8px;
+			padding: 10px 8px;
+			text-align: center;
+		}
+
+		.pricing-mobile-tier dt {
+			font-size: 11px;
+			font-weight: 800;
+			color: #6e4e37;
+			margin-bottom: 4px;
+		}
+
+		.pricing-mobile-tier dd {
+			margin: 0;
+		}
+
+		.pricing-mobile-tier .tier-price {
+			display: block;
+			font-size: 13px;
+			font-weight: 800;
+			color: #a86434;
+		}
+
+		.pricing-mobile-tier .partner-price {
+			display: block;
+			margin-top: 3px;
+			font-size: 11px;
+			font-weight: 600;
+			color: #6e4e37;
+		}
+
+		.faq-list {
+			gap: 12px;
+			padding-bottom: 48px;
+		}
+
+		.faq-item {
+			padding: 18px;
+		}
+
+		.faq-item h3 {
+			font-size: 15px;
+		}
+
+		.footer {
+			padding: 28px 0;
 		}
 	}
 </style>

@@ -107,7 +107,8 @@
 			<div class="hero-copy">
 				<p class="eyebrow"><span></span> {ui.heroEyebrow}</p>
 				<h1 id="hero-title">
-					<span class="hero-title-main">{ui.heroTitle[0]}</span><br /><em>
+					<span class="hero-title-main">{ui.heroTitle[0]}</span><br
+					/><em>
 						{ui.heroTitle[1]}
 					</em>
 				</h1>
@@ -116,11 +117,19 @@
 					<a class="button" href="#stores">
 						{ui.heroButton} <span aria-hidden="true">↗</span>
 					</a>
-					{#if locale.lang === "ko"}
-						<a class="custom-link" href={resolve("/custom/")}>
-							홍대 굿즈 주문제작 — 1장부터 100장까지 <span aria-hidden="true">↗</span>
-						</a>
-					{/if}
+					<a
+						class="button button-secondary"
+						href="https://smartstore.naver.com/musclecat"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{locale.lang === "ko"
+							? "스마트스토어"
+							: locale.lang === "ja"
+								? "スマートストア"
+								: "Smart Store"}
+						<span aria-hidden="true">↗</span>
+					</a>
 				</div>
 			</div>
 			<div class="hero-art" aria-hidden="true">
@@ -679,61 +688,121 @@
 	.footer-inner a {
 		text-decoration: underline;
 	}
-	@media (max-width: 700px) {
+	.button-secondary {
+		background: #ffffff;
+		color: #362419;
+		border: 1px solid #d9cbb8;
+	}
+	.button-secondary:hover {
+		background: #f5efe6;
+		border-color: #a86434;
+	}
+	@media (max-width: 780px) {
+		.site-shell {
+			word-break: keep-all;
+		}
 		.wrap {
-			width: calc(100% - 40px);
+			width: calc(100% - 32px);
 		}
 		.header {
-			min-height: 75px;
+			min-height: auto;
+			flex-direction: column;
+			align-items: flex-start;
+			padding: 16px 0;
+			gap: 12px;
+		}
+		nav {
+			width: 100%;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 10px 14px;
+			padding-top: 10px;
+			border-top: 1px solid #e8dfd4;
 		}
 		.nav-link {
-			margin-left: 14px;
+			margin-left: 0;
+			font-size: 13px;
 		}
 		.lang-switch {
-			margin-left: 14px;
+			margin-left: auto;
 		}
 		.hero {
 			grid-template-columns: 1fr;
-			gap: 10px;
-			padding-top: 10px;
+			gap: 20px;
+			padding-top: 12px;
 			padding-bottom: 36px;
 		}
 		.hero-copy {
-			padding: 20px 0;
+			padding: 12px 0 4px;
 		}
 		.hero h1 {
-			margin: 20px 0;
+			font-size: clamp(28px, 8vw, 36px);
+			line-height: 1.3;
+			margin: 14px 0 14px;
 		}
 		.hero-title-main {
 			white-space: normal;
 		}
+		.hero-description {
+			font-size: 14px;
+			line-height: 1.75;
+			margin-bottom: 20px;
+		}
+		.button {
+			width: 100%;
+			justify-content: center;
+			box-sizing: border-box;
+		}
 		.hero-art {
-			min-height: 310px;
+			min-height: auto;
 		}
 		.ticker {
-			font-size: 8px;
-			letter-spacing: 0.06em;
+			font-size: 11px;
+			letter-spacing: 0.04em;
+			padding: 12px 0;
+		}
+		.ticker .wrap {
+			flex-wrap: wrap;
+			justify-content: center;
+			text-align: center;
+			gap: 6px 10px;
+		}
+		.ticker span {
+			font-size: 14px;
 		}
 		.stores {
-			padding-top: 70px;
-			padding-bottom: 60px;
+			padding-top: 48px;
+			padding-bottom: 44px;
 		}
 		.section-heading {
 			align-items: start;
 			flex-direction: column;
+			gap: 10px;
+			margin-bottom: 24px;
 		}
 		.store-grid {
 			grid-template-columns: 1fr;
+			gap: 16px;
+		}
+		.store-card {
+			padding: 22px 18px;
 		}
 		.faq {
-			padding-bottom: 75px;
+			padding-bottom: 52px;
 		}
 		.footer-inner {
 			flex-direction: column;
-			gap: 8px;
+			gap: 10px;
+			padding: 24px 0;
+		}
+		.footer-inner p,
+		.footer-inner small {
+			font-size: 12px;
+			white-space: normal;
 		}
 		.footer-inner small {
-			margin: 8px 0 0;
+			margin: 6px 0 0;
 		}
 	}
 </style>

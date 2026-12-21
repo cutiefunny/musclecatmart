@@ -578,14 +578,6 @@ export function createStoreJsonLd(store, locale = locales.ko) {
 			opens: '00:00',
 			closes: '23:59'
 		},
-		hasOfferCatalog: {
-			'@type': 'OfferCatalog',
-			name: text.products.join(', '),
-			itemListElement: text.products.map((name) => ({
-				'@type': 'Offer',
-				itemOffered: { '@type': 'Product', name }
-			}))
-		},
 		parentOrganization: { '@id': `${SITE_URL}/#organization` },
 		...(OG_IMAGE_ENABLED ? { image: OG_IMAGE_URL } : {}),
 		sameAs: [store.links.googleMaps, store.links.naverMap, store.links.onlineStore, store.links.instagram]

@@ -17,11 +17,14 @@
 			class MainScene extends Phaser.Scene {
 				constructor() {
 					super("MainScene");
+					this.bg = null;
 					this.guest = null;
 					this.target = null;
 					this.keys = null;
 					this.facing = "down";
 					this.speed = 140;
+					this.worldWidth = 0;
+					this.worldHeight = 0;
 				}
 
 				preload() {
@@ -33,13 +36,14 @@
 				}
 
 				getWalkBounds() {
-					const { width, height } = this.scale;
-					const padX = width * 0.1;
-					const minY = height * 0.6;
-					const maxY = height * 0.86;
+					const worldW = this.worldWidth || this.scale.width;
+					const worldH = this.worldHeight || this.scale.height;
+					const padX = worldW * 0.1;
+					const minY = worldH * 0.6;
+					const maxY = worldH * 0.86;
 					return {
 						minX: padX,
-						maxX: Math.max(padX + 10, width - padX),
+						maxX: Math.max(padX + 10, worldW - padX),
 						minY,
 						maxY: Math.max(minY + 10, maxY),
 					};
@@ -73,16 +77,29 @@
 				}
 
 				create() {
-					const bg = this.add
+					this.bg = this.add
 						.image(0, 0, "background")
-						.setOrigin(0.5);
+						.setOrigin(0, 0);
 
 					const fitBackground = () => {
 						const { width, height } = this.scale;
-						bg.setPosition(width / 2, height / 2);
-						const scaleX = width / bg.width;
-						const scaleY = height / bg.height;
-						bg.setScale(Math.max(scaleX, scaleY));
+						const scaleX = width / this.bg.width;
+						const scaleY = height / this.bg.height;
+						const scale = Math.max(scaleX, scaleY);
+						this.bg.setScale(scale);
+
+						this.worldWidth = Math.max(width, this.bg.displayWidth);
+						this.worldHeight = Math.max(
+							height,
+							this.bg.displayHeight,
+						);
+						this.bg.setPosition(
+							(this.worldWidth - this.bg.displayWidth) / 2,
+							(this.worldHeight - this.bg.displayHeight) / 2,
+						);
+
+						const cam = this.cameras.main;
+						cam.setBounds(0, 0, this.worldWidth, this.worldHeight);
 
 						if (this.guest) {
 							const bounds = this.getWalkBounds();
@@ -97,6 +114,14 @@
 								bounds.maxY,
 							);
 							this.updatePerspective();
+
+							if (this.worldWidth > width + 2) {
+								cam.startFollow(this.guest, true, 0.12, 0.12);
+							} else {
+								cam.stopFollow();
+								cam.scrollX = 0;
+								cam.scrollY = 0;
+							}
 						}
 					};
 
@@ -137,6 +162,8 @@
 						repeat: -1,
 					});
 
+					fitBackground();
+
 					const bounds = this.getWalkBounds();
 					this.guest = this.add
 						.sprite(
@@ -148,8 +175,8 @@
 						.setOrigin(0.5, 0.85)
 						.setScale(0.48);
 
-					this.updatePerspective();
 					fitBackground();
+					this.cameras.main.centerOn(this.guest.x, this.guest.y);
 					this.scale.on("resize", fitBackground);
 
 					this.keys = this.input.keyboard.addKeys("W,A,S,D");
@@ -157,12 +184,12 @@
 						const bounds = this.getWalkBounds();
 						this.target = {
 							x: Phaser.Math.Clamp(
-								pointer.x,
+								pointer.worldX,
 								bounds.minX,
 								bounds.maxX,
 							),
 							y: Phaser.Math.Clamp(
-								pointer.y,
+								pointer.worldY,
 								bounds.minY,
 								bounds.maxY,
 							),

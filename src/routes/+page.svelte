@@ -1,7 +1,6 @@
 <script>
 	import { onMount } from "svelte";
 	import backgroundImg from "#lib/assets/background.jpg";
-	import guestBisilImg from "#lib/assets/guest_bisil.png";
 
 	let containerEl;
 
@@ -18,62 +17,17 @@
 				constructor() {
 					super("MainScene");
 					this.bg = null;
-					this.guest = null;
-					this.target = null;
-					this.keys = null;
-					this.facing = "down";
-					this.speed = 140;
 					this.worldWidth = 0;
 					this.worldHeight = 0;
+					this.isDragging = false;
+					this.dragStartX = 0;
+					this.dragStartY = 0;
+					this.camStartX = 0;
+					this.camStartY = 0;
 				}
 
 				preload() {
 					this.load.image("background", backgroundImg);
-					this.load.spritesheet("guest_bisil", guestBisilImg, {
-						frameWidth: 512,
-						frameHeight: 512,
-					});
-				}
-
-				getWalkBounds() {
-					const worldW = this.worldWidth || this.scale.width;
-					const worldH = this.worldHeight || this.scale.height;
-					const padX = worldW * 0.1;
-					const minY = worldH * 0.6;
-					const maxY = worldH * 0.86;
-					return {
-						minX: padX,
-						maxX: Math.max(padX + 10, worldW - padX),
-						minY,
-						maxY: Math.max(minY + 10, maxY),
-					};
-				}
-
-				updatePerspective() {
-					if (!this.guest) return;
-					const bounds = this.getWalkBounds();
-					const span = Math.max(1, bounds.maxY - bounds.minY);
-					const t = Phaser.Math.Clamp(
-						(this.guest.y - bounds.minY) / span,
-						0,
-						1,
-					);
-					const scale = Phaser.Math.Linear(0.38, 0.56, t);
-					this.guest.setScale(scale);
-				}
-
-				pickNextTarget() {
-					const bounds = this.getWalkBounds();
-					this.target = {
-						x: Phaser.Math.Between(
-							Math.round(bounds.minX),
-							Math.round(bounds.maxX),
-						),
-						y: Phaser.Math.Between(
-							Math.round(bounds.minY),
-							Math.round(bounds.maxY),
-						),
-					};
 				}
 
 				create() {
@@ -81,7 +35,7 @@
 						.image(0, 0, "background")
 						.setOrigin(0, 0);
 
-					const fitBackground = () => {
+					const fitBackground = (center = false) => {
 						const { width, height } = this.scale;
 						const scaleX = width / this.bg.width;
 						const scaleY = height / this.bg.height;
@@ -100,175 +54,40 @@
 
 						const cam = this.cameras.main;
 						cam.setBounds(0, 0, this.worldWidth, this.worldHeight);
-
-						if (this.guest) {
-							const bounds = this.getWalkBounds();
-							this.guest.x = Phaser.Math.Clamp(
-								this.guest.x,
-								bounds.minX,
-								bounds.maxX,
+						if (center) {
+							cam.centerOn(
+								this.worldWidth / 2,
+								this.worldHeight / 2,
 							);
-							this.guest.y = Phaser.Math.Clamp(
-								this.guest.y,
-								bounds.minY,
-								bounds.maxY,
-							);
-							this.updatePerspective();
-
-							if (this.worldWidth > width + 2) {
-								cam.startFollow(this.guest, true, 0.12, 0.12);
-							} else {
-								cam.stopFollow();
-								cam.scrollX = 0;
-								cam.scrollY = 0;
-							}
 						}
 					};
 
-					this.anims.create({
-						key: "walk-down",
-						frames: this.anims.generateFrameNumbers("guest_bisil", {
-							start: 0,
-							end: 3,
-						}),
-						frameRate: 7,
-						repeat: -1,
-					});
-					this.anims.create({
-						key: "walk-up",
-						frames: this.anims.generateFrameNumbers("guest_bisil", {
-							start: 4,
-							end: 7,
-						}),
-						frameRate: 7,
-						repeat: -1,
-					});
-					this.anims.create({
-						key: "walk-right",
-						frames: this.anims.generateFrameNumbers("guest_bisil", {
-							start: 8,
-							end: 11,
-						}),
-						frameRate: 7,
-						repeat: -1,
-					});
-					this.anims.create({
-						key: "walk-left",
-						frames: this.anims.generateFrameNumbers("guest_bisil", {
-							start: 12,
-							end: 15,
-						}),
-						frameRate: 7,
-						repeat: -1,
-					});
+					fitBackground(true);
+					this.scale.on("resize", () => fitBackground(false));
 
-					fitBackground();
-
-					const bounds = this.getWalkBounds();
-					this.guest = this.add
-						.sprite(
-							(bounds.minX + bounds.maxX) / 2,
-							(bounds.minY + bounds.maxY) / 2,
-							"guest_bisil",
-							0,
-						)
-						.setOrigin(0.5, 0.85)
-						.setScale(0.48);
-
-					fitBackground();
-					this.cameras.main.centerOn(this.guest.x, this.guest.y);
-					this.scale.on("resize", fitBackground);
-
-					this.keys = this.input.keyboard.addKeys("W,A,S,D");
 					this.input.on("pointerdown", (pointer) => {
-						const bounds = this.getWalkBounds();
-						this.target = {
-							x: Phaser.Math.Clamp(
-								pointer.worldX,
-								bounds.minX,
-								bounds.maxX,
-							),
-							y: Phaser.Math.Clamp(
-								pointer.worldY,
-								bounds.minY,
-								bounds.maxY,
-							),
-						};
+						const cam = this.cameras.main;
+						this.isDragging = true;
+						this.dragStartX = pointer.x;
+						this.dragStartY = pointer.y;
+						this.camStartX = cam.scrollX;
+						this.camStartY = cam.scrollY;
 					});
-				}
 
-				update(_time, delta) {
-					if (!this.guest || !this.keys) return;
+					this.input.on("pointermove", (pointer) => {
+						if (!this.isDragging || !pointer.isDown) return;
+						const cam = this.cameras.main;
+						cam.scrollX =
+							this.camStartX - (pointer.x - this.dragStartX);
+						cam.scrollY =
+							this.camStartY - (pointer.y - this.dragStartY);
+					});
 
-					const bounds = this.getWalkBounds();
-					let vx = 0;
-					let vy = 0;
-
-					if (this.keys.A.isDown) vx -= 1;
-					if (this.keys.D.isDown) vx += 1;
-					if (this.keys.W.isDown) vy -= 1;
-					if (this.keys.S.isDown) vy += 1;
-
-					if (vx !== 0 || vy !== 0) {
-						this.target = null;
-						const len = Math.hypot(vx, vy);
-						const step = (this.speed * delta) / 1000;
-						this.guest.x = Phaser.Math.Clamp(
-							this.guest.x + (vx / len) * step,
-							bounds.minX,
-							bounds.maxX,
-						);
-						this.guest.y = Phaser.Math.Clamp(
-							this.guest.y + (vy / len) * step,
-							bounds.minY,
-							bounds.maxY,
-						);
-						this.updatePerspective();
-
-						if (Math.abs(vx) > Math.abs(vy)) {
-							this.facing = vx > 0 ? "right" : "left";
-						} else {
-							this.facing = vy > 0 ? "down" : "up";
-						}
-						this.guest.anims.play(`walk-${this.facing}`, true);
-						return;
-					}
-
-					if (this.target) {
-						const dx = this.target.x - this.guest.x;
-						const dy = this.target.y - this.guest.y;
-						const dist = Math.hypot(dx, dy);
-
-						if (dist < 6) {
-							this.target = null;
-						} else {
-							const step = (this.speed * delta) / 1000;
-							const ratio = Math.min(1, step / dist);
-							this.guest.x = Phaser.Math.Clamp(
-								this.guest.x + dx * ratio,
-								bounds.minX,
-								bounds.maxX,
-							);
-							this.guest.y = Phaser.Math.Clamp(
-								this.guest.y + dy * ratio,
-								bounds.minY,
-								bounds.maxY,
-							);
-							this.updatePerspective();
-
-							if (Math.abs(dx) > Math.abs(dy)) {
-								this.facing = dx > 0 ? "right" : "left";
-							} else {
-								this.facing = dy > 0 ? "down" : "up";
-							}
-							this.guest.anims.play(`walk-${this.facing}`, true);
-							return;
-						}
-					}
-
-					this.guest.anims.stop();
-					const idleFrames = { down: 0, up: 4, right: 8, left: 12 };
-					this.guest.setFrame(idleFrames[this.facing] ?? 0);
+					const stopDrag = () => {
+						this.isDragging = false;
+					};
+					this.input.on("pointerup", stopDrag);
+					this.input.on("pointerupoutside", stopDrag);
 				}
 			}
 
@@ -314,5 +133,11 @@
 	.game-container {
 		width: 100vw;
 		height: 100dvh;
+		cursor: grab;
+		touch-action: none;
+	}
+
+	.game-container:active {
+		cursor: grabbing;
 	}
 </style>

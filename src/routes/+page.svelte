@@ -1,8 +1,46 @@
 <script>
 	import { onMount } from "svelte";
 	import backgroundImg from "#lib/assets/background.jpg";
+	import conversationImg from "#lib/assets/conversation.jpg";
+	import dialogues from "#lib/data/dialogues.json";
 
 	let containerEl;
+	let dialogueIndex = $state(0);
+	let typedLength = $state(0);
+	const currentDialogue = $derived(dialogues.intro[dialogueIndex] ?? null);
+	const displayedText = $derived(
+		currentDialogue ? currentDialogue.text.slice(0, typedLength) : "",
+	);
+
+	$effect(() => {
+		const text = currentDialogue?.text;
+		if (!text) {
+			typedLength = 0;
+			return;
+		}
+		typedLength = 0;
+		const timer = setInterval(() => {
+			if (typedLength < text.length) {
+				typedLength += 1;
+			} else {
+				clearInterval(timer);
+			}
+		}, 30);
+		return () => clearInterval(timer);
+	});
+
+	function nextDialogue() {
+		if (!currentDialogue) return;
+		if (typedLength < currentDialogue.text.length) {
+			typedLength = currentDialogue.text.length;
+			return;
+		}
+		if (dialogueIndex < dialogues.intro.length - 1) {
+			dialogueIndex += 1;
+		} else {
+			dialogueIndex = dialogues.intro.length;
+		}
+	}
 
 	onMount(() => {
 		let game;
@@ -120,6 +158,18 @@
 
 <div class="game-container" bind:this={containerEl}></div>
 
+{#if currentDialogue}
+	<button
+		type="button"
+		class="conversation-box"
+		aria-label="안내 대화창"
+		onclick={nextDialogue}
+	>
+		<img src={conversationImg} alt="대화창" />
+		<p class="conversation-text">{displayedText}</p>
+	</button>
+{/if}
+
 <style>
 	:global(html, body) {
 		margin: 0;
@@ -139,5 +189,40 @@
 
 	.game-container:active {
 		cursor: grabbing;
+	}
+
+	.conversation-box {
+		position: fixed;
+		left: 50%;
+		bottom: 20px;
+		transform: translateX(-50%);
+		width: min(720px, calc(100vw - 32px));
+		z-index: 10;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.conversation-box img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 12px;
+	}
+
+	.conversation-text {
+		position: absolute;
+		left: calc(22% + 10px);
+		right: 7%;
+		top: calc(42% - 5px);
+		margin: 0;
+		color: #ffffff;
+		font-size: clamp(14px, 2.2vw, 22px);
+		font-weight: 700;
+		line-height: 1.5;
+		word-break: keep-all;
+		white-space: pre-line;
 	}
 </style>

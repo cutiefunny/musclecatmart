@@ -7,6 +7,7 @@ const deploymentBase = new URL(SITE_URL).pathname.replace(/\/$/, '');
 const base = process.env.VERCEL ? '' : process.env.NODE_ENV === 'production' ? deploymentBase : '';
 
 export default defineConfig({
+  envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
   plugins: [
     sveltekit({
       adapter: adapter({

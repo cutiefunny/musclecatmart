@@ -2,6 +2,16 @@
 	import { onMount } from "svelte";
 	import { goto } from "$app/navigation";
 	import { resolve } from "$app/paths";
+	import {
+		addDoc,
+		collection,
+		getDocs,
+		limit,
+		orderBy,
+		query,
+		serverTimestamp,
+	} from "firebase/firestore";
+	import { db } from "#lib/firebase.js";
 	import backgroundImg from "#lib/assets/background.jpg";
 	import conversationImg from "#lib/assets/conversation.jpg";
 	import nyanyaSpriteImg from "#lib/assets/nyanya_spite.png";
@@ -15,7 +25,8 @@
 	let guestbookAuthor = $state("");
 	let guestbookMessage = $state("");
 	let guestbookEntries = $state([]);
-	const nyanyaFrame = Math.floor(Math.random() * 5);
+	let guestbookSubmitting = $state(false);
+	const nyanyaFrame = Math.floor(Math.random() * 4);
 	const currentDialogue = $derived(dialogues.intro[dialogueIndex] ?? null);
 	const displayedText = $derived(
 		currentDialogue ? currentDialogue.text.slice(0, typedLength) : "",
@@ -74,35 +85,65 @@
 		dialogueIndex = dialogues.intro.length;
 	}
 
-	function submitGuestbook(event) {
+	async function loadGuestbook() {
+		try {
+			const q = query(
+				collection(db, "guestbook"),
+				orderBy("createdAt", "desc"),
+				limit(50),
+			);
+			const snapshot = await getDocs(q);
+			guestbookEntries = snapshot.docs.map((doc) => {
+				const data = doc.data();
+				const created = data.createdAt?.toDate?.();
+				return {
+					id: doc.id,
+					author: data.author || "익명의 고양이",
+					text: data.text || "",
+					date: created
+						? created.toLocaleDateString("ko-KR")
+						: new Date().toLocaleDateString("ko-KR"),
+				};
+			});
+		} catch (err) {
+			console.error("Failed to load guestbook:", err);
+		}
+	}
+
+	async function submitGuestbook(event) {
 		event.preventDefault();
 		const text = guestbookMessage.trim();
-		if (!text) return;
+		if (!text || guestbookSubmitting) return;
 		const author = guestbookAuthor.trim() || "익명의 고양이";
-		const entry = {
-			id: Date.now(),
-			author,
-			text,
-			date: new Date().toLocaleDateString("ko-KR"),
-		};
-		guestbookEntries = [entry, ...guestbookEntries];
+		guestbookSubmitting = true;
 		try {
-			localStorage.setItem(
-				"musclecat_guestbook",
-				JSON.stringify(guestbookEntries),
-			);
-		} catch {}
-		guestbookAuthor = "";
-		guestbookMessage = "";
+			const docRef = await addDoc(collection(db, "guestbook"), {
+				author,
+				text,
+				createdAt: serverTimestamp(),
+			});
+			guestbookEntries = [
+				{
+					id: docRef.id,
+					author,
+					text,
+					date: new Date().toLocaleDateString("ko-KR"),
+				},
+				...guestbookEntries,
+			];
+			guestbookAuthor = "";
+			guestbookMessage = "";
+		} catch (err) {
+			console.error("Failed to save guestbook:", err);
+		} finally {
+			guestbookSubmitting = false;
+		}
 	}
 
 	onMount(() => {
 		let game;
 		let destroyed = false;
-		try {
-			const saved = localStorage.getItem("musclecat_guestbook");
-			if (saved) guestbookEntries = JSON.parse(saved);
-		} catch {}
+		loadGuestbook();
 		document.documentElement.style.overflow = "hidden";
 		document.body.style.overflow = "hidden";
 
@@ -197,6 +238,22 @@
 							this.guestbookBtn.setScale(scale);
 						}
 
+						if (this.keyringBtn) {
+							this.keyringBtn.setPosition(
+								this.bg.x + this.bg.displayWidth * 0.84,
+								this.bg.y + this.bg.displayHeight * 0.5,
+							);
+							this.keyringBtn.setScale(scale);
+						}
+
+						if (this.tshirtBtn) {
+							this.tshirtBtn.setPosition(
+								this.bg.x + this.bg.displayWidth * 0.16,
+								this.bg.y + this.bg.displayHeight * 0.5,
+							);
+							this.tshirtBtn.setScale(scale);
+						}
+
 						const cam = this.cameras.main;
 						cam.setBounds(0, 0, this.worldWidth, this.worldHeight);
 						if (center) {
@@ -272,6 +329,78 @@
 					this.guestbookBtn.on("pointerup", (pointer) => {
 						if (pointer.getDistance() < 10) {
 							guestbookOpen = true;
+						}
+					});
+
+					const krBg = this.add
+						.rectangle(0, 0, 152, 46, 0x362419, 0.92)
+						.setStrokeStyle(2, 0xf7f2eb, 0.9);
+					const krText = this.add
+						.text(0, 0, "키링 구매 ↗", {
+							fontFamily: "Pretendard, sans-serif",
+							fontSize: "16px",
+							fontStyle: "bold",
+							color: "#f7f2eb",
+						})
+						.setOrigin(0.5);
+					this.keyringBtn = this.add
+						.container(
+							this.bg.x + this.bg.displayWidth * 0.84,
+							this.bg.y + this.bg.displayHeight * 0.5,
+							[krBg, krText],
+						)
+						.setSize(152, 46)
+						.setInteractive({ useHandCursor: true });
+
+					this.keyringBtn.on("pointerover", () => {
+						krBg.setFillStyle(0xa86434, 0.96);
+					});
+					this.keyringBtn.on("pointerout", () => {
+						krBg.setFillStyle(0x362419, 0.92);
+					});
+					this.keyringBtn.on("pointerup", (pointer) => {
+						if (pointer.getDistance() < 10) {
+							window.open(
+								"https://smartstore.naver.com/musclecat",
+								"_blank",
+								"noopener,noreferrer",
+							);
+						}
+					});
+
+					const tsBg = this.add
+						.rectangle(0, 0, 152, 46, 0x362419, 0.92)
+						.setStrokeStyle(2, 0xf7f2eb, 0.9);
+					const tsText = this.add
+						.text(0, 0, "티셔츠 구매 ↗", {
+							fontFamily: "Pretendard, sans-serif",
+							fontSize: "16px",
+							fontStyle: "bold",
+							color: "#f7f2eb",
+						})
+						.setOrigin(0.5);
+					this.tshirtBtn = this.add
+						.container(
+							this.bg.x + this.bg.displayWidth * 0.16,
+							this.bg.y + this.bg.displayHeight * 0.5,
+							[tsBg, tsText],
+						)
+						.setSize(152, 46)
+						.setInteractive({ useHandCursor: true });
+
+					this.tshirtBtn.on("pointerover", () => {
+						tsBg.setFillStyle(0xa86434, 0.96);
+					});
+					this.tshirtBtn.on("pointerout", () => {
+						tsBg.setFillStyle(0x362419, 0.92);
+					});
+					this.tshirtBtn.on("pointerup", (pointer) => {
+						if (pointer.getDistance() < 10) {
+							window.open(
+								"https://smartstore.naver.com/musclecat",
+								"_blank",
+								"noopener,noreferrer",
+							);
 						}
 					});
 
@@ -401,14 +530,18 @@
 					placeholder="매장에 남기고 싶은 이야기를 적어주세요..."
 					maxlength="200"
 					required
-					bind:value={guestbookMessage}
-				></textarea>
-				<button type="submit" class="notebook-submit">수첩에 남기기</button>
+					bind:value={guestbookMessage}></textarea>
+				<button type="submit" class="notebook-submit">
+					수첩에 남기기
+				</button>
 			</form>
 
 			<div class="notebook-entries">
 				{#if guestbookEntries.length === 0}
-					<p class="notebook-empty">아직 작성된 방명록이 없어요. 첫 번째 발자국을 남겨주세요!</p>
+					<p class="notebook-empty">
+						아직 작성된 방명록이 없어요. 첫 번째 발자국을
+						남겨주세요!
+					</p>
 				{:else}
 					{#each guestbookEntries as entry (entry.id)}
 						<article class="notebook-entry">
@@ -530,9 +663,18 @@
 		display: flex;
 		flex-direction: column;
 		background-color: #fffdf6;
-		background-image:
-			linear-gradient(90deg, transparent 34px, #e3a79c 34px, #e3a79c 36px, transparent 36px),
-			repeating-linear-gradient(to bottom, transparent 0 29px, #e6dfd2 29px 30px);
+		background-image: linear-gradient(
+				90deg,
+				transparent 34px,
+				#e3a79c 34px,
+				#e3a79c 36px,
+				transparent 36px
+			),
+			repeating-linear-gradient(
+				to bottom,
+				transparent 0 29px,
+				#e6dfd2 29px 30px
+			);
 		border: 2px solid #5c3d28;
 		border-radius: 14px;
 		padding: 26px 22px 22px 48px;

@@ -1,12 +1,17 @@
 <script>
 	import { onMount } from "svelte";
+	import { goto } from "$app/navigation";
+	import { resolve } from "$app/paths";
 	import backgroundImg from "#lib/assets/background.jpg";
 	import conversationImg from "#lib/assets/conversation.jpg";
+	import nyanyaSpriteImg from "#lib/assets/nyanya_spite.png";
 	import dialogues from "#lib/data/dialogues.json";
 
 	let containerEl;
+	let sceneRef = null;
 	let dialogueIndex = $state(0);
 	let typedLength = $state(0);
+	const nyanyaFrame = Math.floor(Math.random() * 5);
 	const currentDialogue = $derived(dialogues.intro[dialogueIndex] ?? null);
 	const displayedText = $derived(
 		currentDialogue ? currentDialogue.text.slice(0, typedLength) : "",
@@ -16,7 +21,19 @@
 		const text = currentDialogue?.text;
 		if (!text) {
 			typedLength = 0;
+			if (sceneRef?.nyanya) {
+				sceneRef.nyanya.setVisible(false);
+			}
+			if (sceneRef?.nyanyaShadow) {
+				sceneRef.nyanyaShadow.setVisible(false);
+			}
 			return;
+		}
+		if (sceneRef?.nyanya) {
+			sceneRef.nyanya.setVisible(true);
+		}
+		if (sceneRef?.nyanyaShadow) {
+			sceneRef.nyanyaShadow.setVisible(true);
 		}
 		typedLength = 0;
 		const timer = setInterval(() => {
@@ -42,6 +59,11 @@
 		}
 	}
 
+	function skipDialogue(event) {
+		event.stopPropagation();
+		dialogueIndex = dialogues.intro.length;
+	}
+
 	onMount(() => {
 		let game;
 		let destroyed = false;
@@ -55,6 +77,8 @@
 				constructor() {
 					super("MainScene");
 					this.bg = null;
+					this.nyanyaShadow = null;
+					this.nyanya = null;
 					this.worldWidth = 0;
 					this.worldHeight = 0;
 					this.isDragging = false;
@@ -66,12 +90,25 @@
 
 				preload() {
 					this.load.image("background", backgroundImg);
+					this.load.spritesheet("nyanya_spite", nyanyaSpriteImg, {
+						frameWidth: 819,
+						frameHeight: 1024,
+					});
 				}
 
 				create() {
+					sceneRef = this;
 					this.bg = this.add
 						.image(0, 0, "background")
 						.setOrigin(0, 0);
+					this.nyanyaShadow = this.add
+						.ellipse(0, 0, 441, 90, 0x000000, 0.32)
+						.setAngle(-5)
+						.setVisible(Boolean(currentDialogue));
+					this.nyanya = this.add
+						.sprite(0, 0, "nyanya_spite", nyanyaFrame)
+						.setOrigin(0.5, 1)
+						.setVisible(Boolean(currentDialogue));
 
 					const fitBackground = (center = false) => {
 						const { width, height } = this.scale;
@@ -90,6 +127,30 @@
 							(this.worldHeight - this.bg.displayHeight) / 2,
 						);
 
+						if (this.nyanyaShadow) {
+							this.nyanyaShadow.setPosition(
+								this.worldWidth / 2 + 15,
+								this.worldHeight * 0.85 - 36,
+							);
+							this.nyanyaShadow.setScale(scale * 0.765);
+						}
+
+						if (this.nyanya) {
+							this.nyanya.setPosition(
+								this.worldWidth / 2,
+								this.worldHeight * 0.85 - 10,
+							);
+							this.nyanya.setScale(scale * 0.765);
+						}
+
+						if (this.customBtn) {
+							this.customBtn.setPosition(
+								this.worldWidth * 0.22 - 80,
+								this.worldHeight * 0.56 - 360,
+							);
+							this.customBtn.setScale(Math.max(0.85, scale));
+						}
+
 						const cam = this.cameras.main;
 						cam.setBounds(0, 0, this.worldWidth, this.worldHeight);
 						if (center) {
@@ -102,6 +163,38 @@
 
 					fitBackground(true);
 					this.scale.on("resize", () => fitBackground(false));
+
+					const btnBg = this.add
+						.rectangle(0, 0, 176, 46, 0x362419, 0.92)
+						.setStrokeStyle(2, 0xf7f2eb, 0.9);
+					const btnText = this.add
+						.text(0, 0, "커스텀 티셔츠 제작", {
+							fontFamily: "Pretendard, sans-serif",
+							fontSize: "16px",
+							fontStyle: "bold",
+							color: "#f7f2eb",
+						})
+						.setOrigin(0.5);
+					this.customBtn = this.add
+						.container(
+							this.worldWidth * 0.22 - 80,
+							this.worldHeight * 0.56 - 360,
+							[btnBg, btnText],
+						)
+						.setSize(176, 46)
+						.setInteractive({ useHandCursor: true });
+
+					this.customBtn.on("pointerover", () => {
+						btnBg.setFillStyle(0xa86434, 0.96);
+					});
+					this.customBtn.on("pointerout", () => {
+						btnBg.setFillStyle(0x362419, 0.92);
+					});
+					this.customBtn.on("pointerup", (pointer) => {
+						if (pointer.getDistance() < 10) {
+							goto(resolve("/custom/"));
+						}
+					});
 
 					this.input.on("pointerdown", (pointer) => {
 						const cam = this.cameras.main;
@@ -145,6 +238,7 @@
 
 		return () => {
 			destroyed = true;
+			sceneRef = null;
 			if (game) {
 				game.destroy(true);
 			}
@@ -159,15 +253,26 @@
 <div class="game-container" bind:this={containerEl}></div>
 
 {#if currentDialogue}
-	<button
-		type="button"
-		class="conversation-box"
-		aria-label="안내 대화창"
-		onclick={nextDialogue}
-	>
-		<img src={conversationImg} alt="대화창" />
-		<p class="conversation-text">{displayedText}</p>
-	</button>
+	<div class="conversation-stage">
+		<!-- svelte-ignore a11y_click_events_have_key_events -->
+		<div
+			role="dialog"
+			tabindex="0"
+			class="conversation-box"
+			aria-label="안내 대화창"
+			onclick={nextDialogue}
+		>
+			<img src={conversationImg} alt="대화창" />
+			<button
+				type="button"
+				class="conversation-skip"
+				onclick={skipDialogue}
+			>
+				SKIP
+			</button>
+			<p class="conversation-text">{displayedText}</p>
+		</div>
+	</div>
 {/if}
 
 <style>
@@ -191,18 +296,36 @@
 		cursor: grabbing;
 	}
 
-	.conversation-box {
+	.conversation-stage {
 		position: fixed;
 		left: 50%;
 		bottom: 20px;
 		transform: translateX(-50%);
 		width: min(720px, calc(100vw - 32px));
 		z-index: 10;
+		pointer-events: none;
+	}
+
+	.nyanya-portrait {
+		position: relative;
+		z-index: 1;
+		width: clamp(260px, 46vw, 440px);
+		aspect-ratio: 4 / 5;
+		margin: 0 auto -28px;
+		background-size: 500% 100%;
+		background-repeat: no-repeat;
+	}
+
+	.conversation-box {
+		position: relative;
+		z-index: 2;
+		width: 100%;
 		padding: 0;
 		border: 0;
 		background: transparent;
 		text-align: left;
 		cursor: pointer;
+		pointer-events: auto;
 	}
 
 	.conversation-box img {
@@ -210,6 +333,24 @@
 		width: 100%;
 		height: auto;
 		border-radius: 12px;
+	}
+
+	.conversation-skip {
+		position: absolute;
+		top: 14%;
+		right: 4%;
+		padding: 4px 8px;
+		border: 0;
+		background: transparent;
+		color: #d4dce6;
+		font-size: clamp(11px, 1.5vw, 13px);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		cursor: pointer;
+	}
+
+	.conversation-skip:hover {
+		color: #ffffff;
 	}
 
 	.conversation-text {

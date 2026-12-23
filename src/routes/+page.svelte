@@ -11,6 +11,10 @@
 	let sceneRef = null;
 	let dialogueIndex = $state(0);
 	let typedLength = $state(0);
+	let guestbookOpen = $state(false);
+	let guestbookAuthor = $state("");
+	let guestbookMessage = $state("");
+	let guestbookEntries = $state([]);
 	const nyanyaFrame = Math.floor(Math.random() * 5);
 	const currentDialogue = $derived(dialogues.intro[dialogueIndex] ?? null);
 	const displayedText = $derived(
@@ -27,6 +31,9 @@
 			if (sceneRef?.nyanyaShadow) {
 				sceneRef.nyanyaShadow.setVisible(false);
 			}
+			if (sceneRef?.guestbookBtn) {
+				sceneRef.guestbookBtn.setVisible(true);
+			}
 			return;
 		}
 		if (sceneRef?.nyanya) {
@@ -34,6 +41,9 @@
 		}
 		if (sceneRef?.nyanyaShadow) {
 			sceneRef.nyanyaShadow.setVisible(true);
+		}
+		if (sceneRef?.guestbookBtn) {
+			sceneRef.guestbookBtn.setVisible(false);
 		}
 		typedLength = 0;
 		const timer = setInterval(() => {
@@ -64,9 +74,37 @@
 		dialogueIndex = dialogues.intro.length;
 	}
 
+	function submitGuestbook(event) {
+		event.preventDefault();
+		const text = guestbookMessage.trim();
+		if (!text) return;
+		const author = guestbookAuthor.trim() || "익명의 고양이";
+		const entry = {
+			id: Date.now(),
+			author,
+			text,
+			date: new Date().toLocaleDateString("ko-KR"),
+		};
+		guestbookEntries = [entry, ...guestbookEntries];
+		try {
+			localStorage.setItem(
+				"musclecat_guestbook",
+				JSON.stringify(guestbookEntries),
+			);
+		} catch {}
+		guestbookAuthor = "";
+		guestbookMessage = "";
+	}
+
 	onMount(() => {
 		let game;
 		let destroyed = false;
+		try {
+			const saved = localStorage.getItem("musclecat_guestbook");
+			if (saved) guestbookEntries = JSON.parse(saved);
+		} catch {}
+		document.documentElement.style.overflow = "hidden";
+		document.body.style.overflow = "hidden";
 
 		(async () => {
 			const Phaser =
@@ -145,10 +183,18 @@
 
 						if (this.customBtn) {
 							this.customBtn.setPosition(
-								this.worldWidth * 0.22 - 80,
-								this.worldHeight * 0.56 - 360,
+								this.bg.x + this.bg.displayWidth * 0.16,
+								this.bg.y + this.bg.displayHeight * 0.22,
 							);
-							this.customBtn.setScale(Math.max(0.85, scale));
+							this.customBtn.setScale(scale);
+						}
+
+						if (this.guestbookBtn) {
+							this.guestbookBtn.setPosition(
+								this.bg.x + this.bg.displayWidth * 0.5,
+								this.bg.y + this.bg.displayHeight * 0.52,
+							);
+							this.guestbookBtn.setScale(scale);
 						}
 
 						const cam = this.cameras.main;
@@ -177,8 +223,8 @@
 						.setOrigin(0.5);
 					this.customBtn = this.add
 						.container(
-							this.worldWidth * 0.22 - 80,
-							this.worldHeight * 0.56 - 360,
+							this.bg.x + this.bg.displayWidth * 0.16,
+							this.bg.y + this.bg.displayHeight * 0.22,
 							[btnBg, btnText],
 						)
 						.setSize(176, 46)
@@ -193,6 +239,39 @@
 					this.customBtn.on("pointerup", (pointer) => {
 						if (pointer.getDistance() < 10) {
 							goto(resolve("/custom/"));
+						}
+					});
+
+					const gbBg = this.add
+						.rectangle(0, 0, 140, 46, 0x362419, 0.92)
+						.setStrokeStyle(2, 0xf7f2eb, 0.9);
+					const gbText = this.add
+						.text(0, 0, "방명록 ✎", {
+							fontFamily: "Pretendard, sans-serif",
+							fontSize: "16px",
+							fontStyle: "bold",
+							color: "#f7f2eb",
+						})
+						.setOrigin(0.5);
+					this.guestbookBtn = this.add
+						.container(
+							this.bg.x + this.bg.displayWidth * 0.5,
+							this.bg.y + this.bg.displayHeight * 0.52,
+							[gbBg, gbText],
+						)
+						.setSize(140, 46)
+						.setInteractive({ useHandCursor: true })
+						.setVisible(!currentDialogue);
+
+					this.guestbookBtn.on("pointerover", () => {
+						gbBg.setFillStyle(0xa86434, 0.96);
+					});
+					this.guestbookBtn.on("pointerout", () => {
+						gbBg.setFillStyle(0x362419, 0.92);
+					});
+					this.guestbookBtn.on("pointerup", (pointer) => {
+						if (pointer.getDistance() < 10) {
+							guestbookOpen = true;
 						}
 					});
 
@@ -239,6 +318,8 @@
 		return () => {
 			destroyed = true;
 			sceneRef = null;
+			document.documentElement.style.overflow = "";
+			document.body.style.overflow = "";
 			if (game) {
 				game.destroy(true);
 			}
@@ -275,14 +356,78 @@
 	</div>
 {/if}
 
+{#if guestbookOpen}
+	<!-- svelte-ignore a11y_click_events_have_key_events -->
+	<div
+		class="notebook-backdrop"
+		role="presentation"
+		onclick={() => (guestbookOpen = false)}
+	>
+		<!-- svelte-ignore a11y_click_events_have_key_events -->
+		<div
+			class="notebook-modal"
+			role="dialog"
+			aria-modal="true"
+			aria-label="방명록 수첩"
+			tabindex="-1"
+			onclick={(e) => e.stopPropagation()}
+		>
+			<div class="notebook-rings" aria-hidden="true">
+				{#each Array(7) as _}
+					<span></span>
+				{/each}
+			</div>
+			<div class="notebook-header">
+				<h2>근육고양이잡화점 방명록</h2>
+				<button
+					type="button"
+					class="notebook-close"
+					aria-label="방명록 닫기"
+					onclick={() => (guestbookOpen = false)}
+				>
+					✕
+				</button>
+			</div>
+
+			<form class="notebook-form" onsubmit={submitGuestbook}>
+				<input
+					type="text"
+					placeholder="닉네임 (선택)"
+					maxlength="20"
+					bind:value={guestbookAuthor}
+				/>
+				<textarea
+					rows="3"
+					placeholder="매장에 남기고 싶은 이야기를 적어주세요..."
+					maxlength="200"
+					required
+					bind:value={guestbookMessage}
+				></textarea>
+				<button type="submit" class="notebook-submit">수첩에 남기기</button>
+			</form>
+
+			<div class="notebook-entries">
+				{#if guestbookEntries.length === 0}
+					<p class="notebook-empty">아직 작성된 방명록이 없어요. 첫 번째 발자국을 남겨주세요!</p>
+				{:else}
+					{#each guestbookEntries as entry (entry.id)}
+						<article class="notebook-entry">
+							<div class="entry-meta">
+								<strong>{entry.author}</strong>
+								<span>{entry.date}</span>
+							</div>
+							<p>{entry.text}</p>
+						</article>
+					{/each}
+				{/if}
+			</div>
+		</div>
+	</div>
+{/if}
+
 <style>
-	:global(html, body) {
+	:global(body) {
 		margin: 0;
-		padding: 0;
-		width: 100%;
-		height: 100%;
-		overflow: hidden;
-		background: #1b1410;
 	}
 
 	.game-container {
@@ -364,6 +509,149 @@
 		font-weight: 700;
 		line-height: 1.5;
 		word-break: keep-all;
+		white-space: pre-line;
+	}
+
+	.notebook-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: 30;
+		background: rgba(27, 20, 16, 0.65);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 20px;
+	}
+
+	.notebook-modal {
+		position: relative;
+		width: min(460px, 100%);
+		max-height: 82dvh;
+		display: flex;
+		flex-direction: column;
+		background-color: #fffdf6;
+		background-image:
+			linear-gradient(90deg, transparent 34px, #e3a79c 34px, #e3a79c 36px, transparent 36px),
+			repeating-linear-gradient(to bottom, transparent 0 29px, #e6dfd2 29px 30px);
+		border: 2px solid #5c3d28;
+		border-radius: 14px;
+		padding: 26px 22px 22px 48px;
+		box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+		color: #362419;
+		box-sizing: border-box;
+	}
+
+	.notebook-rings {
+		position: absolute;
+		top: -10px;
+		left: 48px;
+		right: 28px;
+		display: flex;
+		justify-content: space-between;
+		pointer-events: none;
+	}
+
+	.notebook-rings span {
+		width: 14px;
+		height: 20px;
+		border: 3px solid #5c3d28;
+		border-radius: 999px;
+		background: #d8c5b0;
+	}
+
+	.notebook-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 14px;
+	}
+
+	.notebook-header h2 {
+		margin: 0;
+		font-size: 18px;
+		font-weight: 800;
+	}
+
+	.notebook-close {
+		border: 0;
+		background: transparent;
+		color: #6e4e37;
+		font-size: 18px;
+		font-weight: 700;
+		cursor: pointer;
+		padding: 4px 8px;
+	}
+
+	.notebook-form {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		margin-bottom: 16px;
+	}
+
+	.notebook-form input,
+	.notebook-form textarea {
+		width: 100%;
+		box-sizing: border-box;
+		padding: 10px 12px;
+		border: 1px solid #d9cbb8;
+		border-radius: 8px;
+		background: rgba(255, 255, 255, 0.85);
+		color: #362419;
+		font-family: inherit;
+		font-size: 14px;
+		resize: none;
+	}
+
+	.notebook-submit {
+		align-self: flex-end;
+		padding: 10px 18px;
+		border: 0;
+		border-radius: 999px;
+		background: #362419;
+		color: #f7f2eb;
+		font-size: 13px;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.notebook-submit:hover {
+		background: #a86434;
+	}
+
+	.notebook-entries {
+		overflow-y: auto;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding-right: 4px;
+	}
+
+	.notebook-empty {
+		margin: 8px 0;
+		font-size: 13px;
+		color: #7d7066;
+	}
+
+	.notebook-entry {
+		background: rgba(255, 255, 255, 0.78);
+		border: 1px solid #e8dfd4;
+		border-radius: 8px;
+		padding: 10px 12px;
+	}
+
+	.entry-meta {
+		display: flex;
+		justify-content: space-between;
+		font-size: 12px;
+		color: #6e4e37;
+		margin-bottom: 4px;
+	}
+
+	.notebook-entry p {
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.5;
 		white-space: pre-line;
 	}
 </style>

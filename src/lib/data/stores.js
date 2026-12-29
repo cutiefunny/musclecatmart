@@ -32,9 +32,10 @@ export const site = {
 	email: 'cutiefunny@naver.com',
 	sameAs: [
 		'https://www.instagram.com/musclecat_mart',
-		'https://www.threads.com/@musclecat_mart',
+		'https://www.threads.net/@musclecat_mart',
+		'https://www.youtube.com/@musclecat_mart',
 		'https://smartstore.naver.com/musclecat',
-		'https://musclecat-studio.com'
+		'https://blog.naver.com/cutiefunny'
 	]
 };
 

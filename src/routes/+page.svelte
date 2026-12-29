@@ -495,6 +495,7 @@
 		<li><a href="/custom/">굿즈 주문제작 — 1장부터 100장까지 소량 맞춤 티셔츠 프린팅</a></li>
 		<li><a href="https://smartstore.naver.com/musclecat">네이버 스마트스토어에서 온라인 구매</a></li>
 		<li><a href="https://www.instagram.com/musclecat_mart">인스타그램 @musclecat_mart</a></li>
+		<li><a href="https://www.youtube.com/@musclecat_mart">유튜브</a></li>
 	</ul>
 	<address>
 		근육고양이잡화점: 서울특별시 마포구 독막로15길 19 1층 (상수동)<br>

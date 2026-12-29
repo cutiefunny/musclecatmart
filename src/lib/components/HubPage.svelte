@@ -270,6 +270,8 @@
 				<a href={`tel:${stores[0].telephone}`}>{stores[0].telephone}</a>
 				·
 				<a href={`mailto:${site.email}`}>{site.email}</a>
+				·
+				<a href="https://www.youtube.com/@musclecat_mart">유튜브</a>
 			</p>
 			<small>© {new Date().getFullYear()} MUSCLECATMART</small>
 		</div>

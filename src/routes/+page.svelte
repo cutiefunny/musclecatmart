@@ -457,7 +457,9 @@
 </script>
 
 <svelte:head>
-	<title>근육고양이잡화점 | MUSCLECATMART</title>
+	<title>근육고양이잡화점·근육고양이롹앤롤 | 홍대·상수 24시간 무인 소품샵</title>
+	<meta name="description" content="서울 홍대·상수 24시간 무인 소품샵 근육고양이잡화점(상수동 독막로15길 19)과 근육고양이롹앤롤(서교동 어울마당로 35). 고양이·운동·음악 테마 자체 제작 굿즈와 1장부터 100장까지 소량 굿즈 주문제작.">
+	<link rel="canonical" href="https://www.musclecatmart.com/">
 </svelte:head>
 
 <div class="game-container" bind:this={containerEl}></div>
@@ -484,6 +486,21 @@
 		</div>
 	</div>
 {/if}
+
+<section aria-label="매장 안내" class="store-guide">
+	<h1>근육고양이잡화점 · 근육고양이롹앤롤</h1>
+	<p>서울 홍대·상수에서 고양이, 운동·헬스, 음악을 테마로 자체 제작 굿즈를 판매하는 24시간 연중무휴 무인 소품샵 두 곳입니다. 두 매장은 도보 2~3분 거리에 있습니다.</p>
+	<ul>
+		<li><a href="/info/">매장 안내 — 주소·영업시간·자주 묻는 질문</a></li>
+		<li><a href="/custom/">굿즈 주문제작 — 1장부터 100장까지 소량 맞춤 티셔츠 프린팅</a></li>
+		<li><a href="https://smartstore.naver.com/musclecat">네이버 스마트스토어에서 온라인 구매</a></li>
+		<li><a href="https://www.instagram.com/musclecat_mart">인스타그램 @musclecat_mart</a></li>
+	</ul>
+	<address>
+		근육고양이잡화점: 서울특별시 마포구 독막로15길 19 1층 (상수동)<br>
+		근육고양이롹앤롤: 서울특별시 마포구 어울마당로 35 1층 (서교동)
+	</address>
+</section>
 
 {#if guestbookOpen}
 	<!-- svelte-ignore a11y_click_events_have_key_events -->

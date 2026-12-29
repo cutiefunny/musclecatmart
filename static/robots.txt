@@ -43,4 +43,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://musclecatmart.com/sitemap.xml
+Sitemap: https://www.musclecatmart.com/sitemap.xml

@@ -492,6 +492,7 @@
 	<p>서울 홍대·상수에서 고양이, 운동·헬스, 음악을 테마로 자체 제작 굿즈를 판매하는 24시간 연중무휴 무인 소품샵 두 곳입니다. 두 매장은 도보 2~3분 거리에 있습니다.</p>
 	<ul>
 		<li><a href="/info/">매장 안내 — 주소·영업시간·자주 묻는 질문</a></li>
+		<li><a href="/rocknroll/">근육고양이롹앤롤 — 서교동 24시간 무인 음악 굿즈샵</a></li>
 		<li><a href="/custom/">굿즈 주문제작 — 1장부터 100장까지 소량 맞춤 티셔츠 프린팅</a></li>
 		<li><a href="https://smartstore.naver.com/musclecat">네이버 스마트스토어에서 온라인 구매</a></li>
 		<li><a href="https://www.instagram.com/musclecat_mart">인스타그램 @musclecat_mart</a></li>

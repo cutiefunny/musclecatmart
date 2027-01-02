@@ -236,6 +236,13 @@
 									{ui.links.instagram}
 								</a>
 							</li>
+							{#if store.id === "musclecat-rocknroll"}
+								<li>
+									<a href={resolve("/rocknroll/")}>
+										근육고양이롹앤롤 상세 안내
+									</a>
+								</li>
+							{/if}
 						</ul>
 					</article>
 				{/each}
